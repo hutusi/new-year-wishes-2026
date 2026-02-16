@@ -1,33 +1,45 @@
 <view class="container">
   <view class="cny-pattern"></view>
 
+  <!-- Traditional Lanterns -->
+  <view class="lantern left">
+    <view class="lantern-line"></view>
+    <view class="lantern-body">福</view>
+    <view class="lantern-bottom"></view>
+    <view class="lantern-tassel"></view>
+  </view>
+  <view class="lantern right">
+    <view class="lantern-line"></view>
+    <view class="lantern-body">福</view>
+    <view class="lantern-bottom"></view>
+    <view class="lantern-tassel"></view>
+  </view>
+
   <view class="header" wx:if="{{!currentWish}}">
     <text class="subtitle">2026 丙午马年</text>
-    <text class="title">新年快乐</text>
-    <text class="english-title">Happy Chinese New Year!</text>
+    <text class="title">恭贺新禧</text>
+    <text class="english-title">HAPPY CHINESE NEW YEAR</text>
   </view>
 
   <view class="horse-container {{currentWish ? 'mini' : ''}}">
     <svg width="200" height="200" viewBox="0 0 200 200" class="horse-svg">
-      <path d="M40,160 Q60,140 80,140 L120,140 Q140,140 160,160 L160,170 L40,170 Z" fill="#FFD700" />
-      <path d="M80,140 L70,80 Q70,40 110,40 Q130,40 140,60 L150,140 Z" fill="#FFD700" />
-      <path d="M110,40 Q140,20 160,40 L150,60 Q140,50 110,40" fill="#FFD700" />
-      <circle cx="100" cy="70" r="5" fill="black" />
+      <path d="M40,150 C60,130 90,120 120,130 C150,140 170,110 160,80 C155,60 140,40 110,40 C80,40 70,70 65,95 C60,120 40,130 30,140" fill="none" stroke="#FFD700" stroke-width="6" stroke-linecap="round" />
+      <path d="M110,40 C120,20 145,25 155,45 C150,45 130,45 125,55" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="round" />
+      <path d="M70,135 L60,170 M100,135 L110,175 M135,138 L145,172" stroke="#FFD700" stroke-width="4" stroke-linecap="round" />
+      <circle cx="105" cy="65" r="2" fill="#FFD700" />
     </svg>
   </view>
 
-  <!-- Red Envelope Section -->
   <view class="envelope-section" wx:if="{{!currentWish}}">
     <view class="red-envelope" bindtap="handleOpenEnvelope">
       <view class="coin-hole {{isOpening ? 'spinning' : ''}}">
         <text class="coin-text">福</text>
       </view>
-      <text class="envelope-label">点击领取马年祝福</text>
-      <text class="envelope-hint">Click to receive a wish</text>
+      <text class="envelope-label">点击拆红包</text>
+      <text class="envelope-hint">Open Red Envelope</text>
     </view>
   </view>
 
-  <!-- Wish Reveal Section -->
   <view class="wish-card" wx:if="{{currentWish}}">
     <text class="wish-zh">{{currentWish.zh}}</text>
     <text class="wish-en">{{currentWish.en}}</text>
@@ -35,13 +47,13 @@
     
     <view class="btn-group">
       <button class="btn btn-primary" open-type="share">分享好运</button>
-      <button class="btn btn-secondary" bindtap="handleOpenEnvelope">换一个</button>
+      <button class="btn btn-secondary" bindtap="handleOpenEnvelope">再试一次</button>
     </view>
     
-    <text class="close-btn" bindtap="handleClose">返回</text>
+    <text class="close-btn" bindtap="handleClose">返回 / Back</text>
   </view>
 
   <view class="footer" wx:if="{{!currentWish}}">
-    <text>© 2026 Year of the Horse</text>
+    <text>© 2026 丙午马年 · 岁序更新</text>
   </view>
 </view>

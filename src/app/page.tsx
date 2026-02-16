@@ -1,27 +1,69 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Gift, Heart, Star, Send } from "lucide-react";
 
 const WISHES = [
-  { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "Wishing you vigorous health and high spirits!" },
-  { zh: "马到成功", en: "Success Upon Arrival", desc: "May you achieve instant success in all your endeavors!" },
-  { zh: "一马当先", en: "Always at the Forefront", desc: "May you be a leader and pioneer in your field!" },
-  { zh: "骏马奔腾", en: "Galloping Steed", desc: "May your career and life advance at a rapid pace!" },
-  { zh: "万事如意", en: "Everything Goes Your Way", desc: "May all your dreams and wishes come true!" },
-  { zh: "福星高照", en: "Lucky Star Shines Bright", desc: "May good fortune always smile upon you!" },
+  { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "祝您身体健康，精力充沛！" },
+  { zh: "马到成功", en: "Success Upon Arrival", desc: "祝您旗开得胜，万事顺遂！" },
+  { zh: "一马当先", en: "Always at the Forefront", desc: "祝您敢为人先，勇攀高峰！" },
+  { zh: "骏马奔腾", en: "Galloping Steed", desc: "祝您事业生活快步向前！" },
+  { zh: "万事如意", en: "Everything Goes Your Way", desc: "祝您心想事成，美梦成真！" },
+  { zh: "福星高照", en: "Lucky Star Shines Bright", desc: "祝您好运常在，福气满盈！" },
 ];
 
-const HorseSVG = () => (
-  <svg viewBox="0 0 200 200" className="w-48 h-48 md:w-64 md:h-64 fill-festive-gold">
-    <path d="M40,160 Q60,140 80,140 L120,140 Q140,140 160,160 L160,170 L40,170 Z" />
-    <path d="M80,140 L70,80 Q70,40 110,40 Q130,40 140,60 L150,140 Z" />
-    <path d="M110,40 Q140,20 160,40 L150,60 Q140,50 110,40" />
-    <circle cx="100" cy="70" r="5" fill="black" />
-    <path d="M140,60 L170,80 L160,100 Z" opacity="0.8" />
-    <path d="M70,80 L40,90 L50,110 Z" opacity="0.8" />
+const ElegantHorse = () => (
+  <svg viewBox="0 0 200 200" className="w-64 h-64 md:w-80 md:h-80 drop-shadow-2xl">
+    <defs>
+      <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#FFD700" />
+        <stop offset="100%" stopColor="#B8860B" />
+      </linearGradient>
+    </defs>
+    {/* Artistic Calligraphic Horse Body */}
+    <path 
+      d="M40,150 C60,130 90,120 120,130 C150,140 170,110 160,80 C155,60 140,40 110,40 C80,40 70,70 65,95 C60,120 40,130 30,140" 
+      fill="none" stroke="url(#goldGradient)" strokeWidth="6" strokeLinecap="round" 
+    />
+    <path 
+      d="M110,40 C120,20 145,25 155,45 C150,45 130,45 125,55" 
+      fill="none" stroke="url(#goldGradient)" strokeWidth="4" strokeLinecap="round" 
+    />
+    <path 
+      d="M150,85 C170,85 185,100 180,120 C175,135 155,145 140,140" 
+      fill="none" stroke="url(#goldGradient)" strokeWidth="3" strokeLinecap="round" opacity="0.6"
+    />
+    <path 
+      d="M70,135 L60,170 M100,135 L110,175 M135,138 L145,172 M55,130 L45,165" 
+      stroke="url(#goldGradient)" strokeWidth="4" strokeLinecap="round"
+    />
+    <circle cx="105" cy="65" r="2" fill="#FFD700" />
   </svg>
+);
+
+const Lantern = ({ delay = 0, side = "left" }) => (
+  <motion.div 
+    className={`absolute top-0 ${side === "left" ? "left-10" : "right-10"} hidden lg:flex flex-col items-center`}
+    animate={{ y: [0, -15, 0] }}
+    transition={{ duration: 4, repeat: Infinity, delay }}
+  >
+    <div className="w-1 h-12 bg-festive-gold" />
+    <div className="relative w-16 h-20 bg-festive-dark-red rounded-2xl border-2 border-festive-gold shadow-lg overflow-hidden">
+      <div className="absolute inset-0 flex flex-col justify-between py-2">
+        <div className="h-1 bg-festive-gold opacity-50" />
+        <div className="h-1 bg-festive-gold opacity-50" />
+        <div className="h-1 bg-festive-gold opacity-50" />
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center font-bold text-festive-gold text-xl">福</div>
+    </div>
+    <div className="w-12 h-2 bg-festive-gold rounded-full -mt-1" />
+    <div className="flex gap-1 mt-1">
+      <div className="w-1 h-8 bg-festive-gold rounded-full opacity-80" />
+      <div className="w-1 h-10 bg-festive-gold rounded-full" />
+      <div className="w-1 h-8 bg-festive-gold rounded-full opacity-80" />
+    </div>
+  </motion.div>
 );
 
 export default function Home() {
@@ -38,67 +80,64 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden flex flex-col items-center justify-center p-4">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 cny-pattern pointer-events-none" />
+    <div className="relative min-h-screen overflow-hidden flex flex-col items-center justify-center p-4 bg-festive-red">
+      <div className="absolute inset-0 cny-pattern pointer-events-none opacity-20" />
       
-      {/* Decorative Lanterns (Simulated with circles) */}
-      <div className="absolute top-0 left-10 hidden md:block">
-        <div className="w-12 h-16 bg-festive-dark-red rounded-full border-2 border-festive-gold animate-float" />
-        <div className="w-1 h-8 bg-festive-gold mx-auto" />
-      </div>
-      <div className="absolute top-0 right-10 hidden md:block">
-        <div className="w-12 h-16 bg-festive-dark-red rounded-full border-2 border-festive-gold animate-float" style={{ animationDelay: "1s" }} />
-        <div className="w-1 h-8 bg-festive-gold mx-auto" />
-      </div>
+      <Lantern side="left" delay={0} />
+      <Lantern side="right" delay={1} />
 
       <main className="z-10 text-center space-y-8 max-w-4xl w-full">
         <motion.div
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          className="space-y-2"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-festive-gold mb-2 tracking-widest">
+          <h2 className="text-2xl md:text-3xl font-bold text-festive-gold tracking-[0.5em]">
             2026 丙午马年
           </h2>
-          <h1 className="text-5xl md:text-7xl font-extrabold gold-text drop-shadow-lg mb-4">
-            新年快乐
+          <h1 className="text-6xl md:text-8xl font-black gold-text drop-shadow-2xl">
+            恭贺新禧
           </h1>
-          <p className="text-xl md:text-2xl text-festive-gold/90 font-medium italic">
-            Happy Chinese New Year!
+          <p className="text-lg md:text-xl text-festive-gold/80 font-medium tracking-widest">
+            HAPPY CHINESE NEW YEAR
           </p>
         </motion.div>
 
         <motion.div
-          className="flex justify-center"
-          animate={{ scale: [1, 1.05, 1] }}
-          transition={{ repeat: Infinity, duration: 4 }}
+          className="flex justify-center py-4"
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.3 }}
         >
-          <HorseSVG />
+          <ElegantHorse />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+        <div className="flex flex-col items-center mt-8">
           {!currentWish ? (
             <motion.div 
-              className="col-span-full flex flex-col items-center"
               whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               <button
                 onClick={handleOpenEnvelope}
                 disabled={isOpening}
-                className="red-envelope bg-festive-dark-red border-4 border-festive-gold rounded-xl p-8 cursor-pointer flex flex-col items-center space-y-4 group"
+                className="red-envelope bg-festive-dark-red border-4 border-festive-gold rounded-3xl p-10 cursor-pointer flex flex-col items-center space-y-6 group relative overflow-hidden"
               >
-                <div className="w-20 h-20 bg-festive-gold rounded-full flex items-center justify-center text-festive-dark-red">
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
+                <div className="w-24 h-24 bg-festive-gold rounded-full flex items-center justify-center text-festive-dark-red shadow-inner z-10">
                   {isOpening ? (
                     <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}>
-                      <Sparkles size={40} />
+                      <Sparkles size={48} />
                     </motion.div>
                   ) : (
-                    <Gift size={40} className="group-hover:scale-110 transition-transform" />
+                    <text className="text-5xl font-bold">福</text>
                   )}
                 </div>
-                <span className="text-2xl font-bold text-festive-gold">点击领取马年祝福</span>
-                <span className="text-sm text-festive-gold/80 italic">Click to receive a Horse Year wish</span>
+                <div className="z-10 text-center">
+                  <span className="text-3xl font-bold text-festive-gold block">点击拆红包</span>
+                  <span className="text-sm text-festive-gold/70 mt-2 block tracking-widest uppercase">Open Red Envelope</span>
+                </div>
               </button>
             </motion.div>
           ) : (
@@ -106,20 +145,20 @@ export default function Home() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="col-span-full bg-festive-gold/10 backdrop-blur-sm border-2 border-festive-gold rounded-2xl p-8 relative"
+                className="w-full bg-festive-dark-red/40 backdrop-blur-md border-2 border-festive-gold rounded-3xl p-10 relative shadow-2xl"
               >
                 <button 
                   onClick={() => setCurrentWish(null)}
-                  className="absolute top-4 right-4 text-festive-gold hover:text-white transition-colors"
+                  className="absolute top-6 right-6 text-festive-gold/60 hover:text-white transition-colors"
                 >
-                  Close
+                  返回 / Back
                 </button>
-                <div className="space-y-4">
-                  <h3 className="text-6xl md:text-8xl font-black text-festive-gold">{currentWish.zh}</h3>
-                  <h4 className="text-2xl md:text-3xl font-bold text-white">{currentWish.en}</h4>
-                  <p className="text-lg md:text-xl text-festive-gold/90 max-w-xl mx-auto">{currentWish.desc}</p>
+                <div className="space-y-6">
+                  <h3 className="text-7xl md:text-9xl font-black gold-text">{currentWish.zh}</h3>
+                  <h4 className="text-2xl md:text-3xl font-bold text-white tracking-widest opacity-90">{currentWish.en}</h4>
+                  <p className="text-xl md:text-2xl text-festive-gold max-w-xl mx-auto leading-relaxed">{currentWish.desc}</p>
                 </div>
-                <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                <div className="mt-10 flex flex-col sm:flex-row justify-center gap-6">
                   <button 
                     onClick={() => {
                       if (navigator.share) {
@@ -134,24 +173,15 @@ export default function Home() {
                         alert("分享信息已复制！");
                       }
                     }}
-                    className="flex items-center justify-center gap-2 px-6 py-2 bg-festive-gold text-festive-dark-red font-bold rounded-full hover:bg-white transition-all"
+                    className="flex items-center justify-center gap-3 px-10 py-4 bg-festive-gold text-festive-dark-red text-xl font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-xl"
                   >
-                    Share Luck
+                    分享好运 / Share Luck
                   </button>
                   <button 
                     onClick={handleOpenEnvelope}
-                    className="flex items-center justify-center gap-2 px-6 py-2 border-2 border-festive-gold text-festive-gold font-bold rounded-full hover:bg-festive-gold/10 transition-colors"
+                    className="flex items-center justify-center gap-3 px-10 py-4 border-2 border-festive-gold text-festive-gold text-xl font-bold rounded-full hover:bg-festive-gold/10 transition-colors"
                   >
-                    <Send size={18} /> Another Wish
-                  </button>
-                  <button 
-                    onClick={() => {
-                      navigator.clipboard.writeText(`${currentWish.zh} - ${currentWish.en}: ${currentWish.desc}`);
-                      alert("Wish copied to clipboard!");
-                    }}
-                    className="flex items-center justify-center gap-2 px-6 py-2 border-2 border-festive-gold text-festive-gold font-bold rounded-full hover:bg-festive-gold hover:text-festive-dark-red transition-all"
-                  >
-                    Copy Wish
+                    <Send size={24} /> 再试一次 / Again
                   </button>
                 </div>
               </motion.div>
@@ -159,22 +189,21 @@ export default function Home() {
           )}
         </div>
 
-        <footer className="pt-12 text-festive-gold/60 text-sm">
-          <div className="flex justify-center gap-6 mb-4">
-            <Heart size={20} />
-            <Star size={20} />
-            <Sparkles size={20} />
+        <footer className="pt-16 text-festive-gold/40 text-sm tracking-widest uppercase">
+          <div className="flex justify-center gap-8 mb-6">
+            <Heart size={24} className="opacity-50" />
+            <Star size={24} className="opacity-50" />
+            <Sparkles size={24} className="opacity-50" />
           </div>
-          <p>© 2026 Year of the Horse. Wishing you a prosperous year!</p>
+          <p>© 2026 丙午马年 · 岁序更新 · 福满乾坤</p>
         </footer>
       </main>
 
-      {/* Decorative Firecrackers (Simulated) */}
-      <div className="fixed bottom-10 left-10 space-y-2 opacity-40 hover:opacity-100 transition-opacity cursor-pointer hidden sm:block">
-        {[...Array(5)].map((_, i) => (
-          <div key={i} className="w-4 h-10 bg-festive-dark-red border border-festive-gold rounded-sm" />
+      <div className="fixed bottom-10 left-10 space-y-3 opacity-30 hover:opacity-100 transition-opacity cursor-pointer hidden sm:block">
+        {[...Array(6)].map((_, i) => (
+          <div key={i} className="w-5 h-12 bg-festive-dark-red border border-festive-gold rounded-sm shadow-md" />
         ))}
-        <div className="w-1 h-12 bg-festive-gold mx-auto" />
+        <div className="w-1 h-16 bg-festive-gold mx-auto" />
       </div>
     </div>
   );
