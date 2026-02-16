@@ -214,11 +214,11 @@
 }
 
 .btn {
-  font-size: 28rpx;
-  width: 70%;
-  height: 80rpx;
-  line-height: 80rpx;
-  border-radius: 40rpx;
+  font-size: 26rpx;
+  width: 60%;
+  height: 70rpx;
+  line-height: 70rpx;
+  border-radius: 35rpx;
   font-weight: bold;
 }
 

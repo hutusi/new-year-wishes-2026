@@ -91,13 +91,19 @@ export default function Home() {
               </div>
               
               <div className="space-y-6">
-                <div className="text-[100px] font-black gold-text leading-tight">{currentWish.zh}</div>
-                <div className="text-2xl font-bold text-white tracking-widest px-4">{currentWish.en}</div>
+                <div className={`font-black gold-text leading-tight ${currentWish.zh.length > 3 ? 'text-[80px]' : 'text-[100px]'}`}>
+                  {currentWish.zh}
+                </div>
+                <div className="text-xl font-bold text-white tracking-widest px-4 leading-relaxed">
+                  {currentWish.en}
+                </div>
               </div>
 
-              <div className="space-y-4 px-8">
-                <div className="text-xl text-festive-gold max-w-md mx-auto leading-relaxed">{currentWish.desc}</div>
-                <div className="text-sm text-festive-gold/60">扫码领取马年好运 @ hutusi.com/2026</div>
+              <div className="space-y-4 px-10">
+                <div className="text-lg text-festive-gold max-w-md mx-auto leading-relaxed h-[100px] flex items-center justify-center">
+                  {currentWish.desc}
+                </div>
+                <div className="text-xs text-festive-gold/60 mt-8">扫码领取马年好运 @ hutusi.com/2026</div>
               </div>
 
               {/* Decorative elements in poster */}
@@ -165,18 +171,12 @@ export default function Home() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="w-full bg-festive-dark-red/40 backdrop-blur-md border-2 border-festive-gold rounded-3xl p-10 relative shadow-2xl"
               >
-                <button 
-                  onClick={() => setCurrentWish(null)}
-                  className="absolute top-6 right-6 text-festive-gold/60 hover:text-white transition-colors"
-                >
-                  返回 / Back
-                </button>
                 <div className="space-y-6">
                   <h3 className="text-7xl md:text-9xl font-black gold-text">{currentWish.zh}</h3>
                   <h4 className="text-2xl md:text-3xl font-bold text-white tracking-widest opacity-90">{currentWish.en}</h4>
                   <p className="text-xl md:text-2xl text-festive-gold max-w-xl mx-auto leading-relaxed">{currentWish.desc}</p>
                 </div>
-                <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-4 px-4">
+                <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 px-4">
                   <button 
                     onClick={() => {
                       if (navigator.share) {
@@ -191,21 +191,21 @@ export default function Home() {
                         alert("分享信息已复制！");
                       }
                     }}
-                    className="flex items-center justify-center gap-2 px-6 py-3 bg-festive-gold text-festive-dark-red text-base font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-lg"
+                    className="flex items-center justify-center gap-2 px-5 py-2.5 bg-festive-gold text-festive-dark-red text-sm font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-lg"
                   >
                     分享好运 / Share
                   </button>
                   <button 
                     onClick={savePoster}
-                    className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-festive-dark-red text-base font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-lg"
+                    className="flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-festive-dark-red text-sm font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-lg"
                   >
-                    <Download size={20} /> 保存海报 / Poster
+                    <Download size={18} /> 保存海报 / Poster
                   </button>
                   <button 
                     onClick={handleOpenEnvelope}
-                    className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-festive-gold text-festive-gold text-base font-bold rounded-full hover:bg-festive-gold/10 transition-colors"
+                    className="flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-festive-gold text-festive-gold text-sm font-bold rounded-full hover:bg-festive-gold/10 transition-colors"
                   >
-                    <Send size={20} /> 再试一次 / Again
+                    <Send size={18} /> 再试一次 / Again
                   </button>
                 </div>
               </motion.div>

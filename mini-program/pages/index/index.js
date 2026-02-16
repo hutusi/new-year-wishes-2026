@@ -75,23 +75,26 @@ Page({
           ctx.fillText('2026 丙午马年', 150, 40);
           ctx.fillText('恭贺新禧', 150, 60);
 
-          // Draw Wish
-          ctx.font = 'bold 40px sans-serif';
-          ctx.fillText(this.data.currentWish.zh, 150, 200);
+          // Draw Wish (Dynamic Font Size)
+          const zhFontSize = this.data.currentWish.zh.length > 3 ? 32 : 40;
+          ctx.font = `bold ${zhFontSize}px sans-serif`;
+          ctx.fillText(this.data.currentWish.zh, 150, 180);
 
-          ctx.font = 'bold 16px sans-serif';
+          ctx.font = 'bold 14px sans-serif';
           ctx.fillStyle = '#FFFFFF';
-          ctx.fillText(this.data.currentWish.en, 150, 240);
+          // Wrap English Wish if needed
+          const enWish = this.data.currentWish.en;
+          ctx.fillText(enWish, 150, 210);
 
-          // Draw Desc with Wrapping
-          ctx.font = '14px sans-serif';
+          // Draw Desc with Wrapping and better spacing
+          ctx.font = '13px sans-serif';
           ctx.fillStyle = '#FFD700';
           const desc = this.data.currentWish.desc;
-          const maxWidth = 240;
-          const lineHeight = 20;
+          const maxWidth = 220;
+          const lineHeight = 18;
           
           let line = '';
-          let y = 300;
+          let y = 260;
           
           for (let i = 0; i < desc.length; i++) {
             const testLine = line + desc[i];
@@ -107,8 +110,8 @@ Page({
           ctx.fillText(line, 150, y);
 
           ctx.font = '10px sans-serif';
-          ctx.globalAlpha = 0.6;
-          ctx.fillText('微信小程序：2026马年贺新春', 150, 420);
+          ctx.globalAlpha = 0.5;
+          ctx.fillText('微信小程序：2026马年贺新春', 150, 410);
 
           // Save to Album
           wx.canvasToTempFilePath({
