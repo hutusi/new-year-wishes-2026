@@ -251,6 +251,44 @@ export default function Home() {
       <BackgroundEffects />
       
       {/* Hidden Poster for Generation */}
+      {currentWish && (
+        <div className="absolute -left-[9999px] top-0">
+          <div 
+            ref={posterRef}
+            className="w-[600px] h-[900px] bg-festive-red p-12 flex flex-col items-center justify-between text-center relative overflow-hidden"
+          >
+            <div className="absolute inset-0 cny-pattern opacity-10" />
+            <div className="border-8 border-festive-gold w-full h-full flex flex-col items-center justify-between py-12 relative">
+              <div className="space-y-2 w-full px-4">
+                <div className="text-xl font-bold text-festive-gold tracking-[0.1em] whitespace-nowrap overflow-hidden">2026 丙午马年 · 恭贺新禧</div>
+                <div className="text-sm text-festive-gold/80 tracking-widest uppercase whitespace-nowrap">Happy Chinese New Year</div>
+              </div>
+              
+              <div className="space-y-6 w-full">
+                <div className={`font-black gold-text leading-tight ${currentWish.zh.length > 4 ? 'text-[60px]' : currentWish.zh.length > 3 ? 'text-[70px]' : 'text-[90px]'}`}>
+                  {currentWish.zh}
+                </div>
+                <div className="text-lg font-bold text-festive-gold tracking-widest px-4 leading-relaxed uppercase">
+                  {currentWish.en}
+                </div>
+              </div>
+
+              <div className="space-y-4 px-4 w-full">
+                <div className="text-lg text-festive-gold w-full whitespace-nowrap overflow-hidden text-ellipsis px-2">
+                  {currentWish.desc}
+                </div>
+                <div className="text-sm text-festive-gold/60 mt-8 font-medium">访问 hutusi.com/2026 获取好运</div>
+              </div>
+
+              {/* Decorative elements in poster */}
+              <div className="absolute top-4 left-4 w-8 h-8 border-t-4 border-l-4 border-festive-gold" />
+              <div className="absolute top-4 right-4 w-8 h-8 border-t-4 border-r-4 border-festive-gold" />
+              <div className="absolute bottom-4 left-4 w-8 h-8 border-b-4 border-l-4 border-festive-gold" />
+              <div className="absolute bottom-4 right-4 w-8 h-8 border-b-4 border-r-4 border-festive-gold" />
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="z-10 text-center space-y-8 max-w-4xl w-full">
         <motion.div
@@ -306,7 +344,7 @@ export default function Home() {
               >
                 <div className="space-y-6">
                   <h3 className="text-7xl md:text-9xl font-black gold-text">{currentWish.zh}</h3>
-                  <h4 className="text-2xl md:text-3xl font-bold text-white tracking-widest opacity-90">{currentWish.en}</h4>
+                  <h4 className="text-2xl md:text-3xl font-bold text-festive-gold tracking-widest opacity-90">{currentWish.en}</h4>
                   <p className="text-xl md:text-2xl text-festive-gold max-w-xl mx-auto leading-relaxed">{currentWish.desc}</p>
                 </div>
                 <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 px-4">
@@ -333,7 +371,7 @@ export default function Home() {
                   <button 
                     onClick={savePoster}
                     disabled={isGenerating}
-                    className="flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-festive-dark-red text-sm font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-lg disabled:opacity-70"
+                    className="flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-festive-gold text-festive-gold text-sm font-bold rounded-full hover:bg-festive-gold/10 transition-all shadow-lg disabled:opacity-70"
                   >
                     {isGenerating ? (
                       <Loader2 size={18} className="animate-spin" />
