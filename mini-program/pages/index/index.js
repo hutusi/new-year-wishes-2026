@@ -83,11 +83,28 @@ Page({
           ctx.fillStyle = '#FFFFFF';
           ctx.fillText(this.data.currentWish.en, 150, 240);
 
-          // Draw Desc (Simple multi-line wrap for desc)
+          // Draw Desc with Wrapping
           ctx.font = '14px sans-serif';
           ctx.fillStyle = '#FFD700';
           const desc = this.data.currentWish.desc;
-          ctx.fillText(desc, 150, 300);
+          const maxWidth = 240;
+          const lineHeight = 20;
+          
+          let line = '';
+          let y = 300;
+          
+          for (let i = 0; i < desc.length; i++) {
+            const testLine = line + desc[i];
+            const metrics = ctx.measureText(testLine);
+            if (metrics.width > maxWidth && i > 0) {
+              ctx.fillText(line, 150, y);
+              line = desc[i];
+              y += lineHeight;
+            } else {
+              line = testLine;
+            }
+          }
+          ctx.fillText(line, 150, y);
 
           ctx.font = '10px sans-serif';
           ctx.globalAlpha = 0.6;

@@ -90,14 +90,14 @@ export default function Home() {
                 <div className="text-xl text-festive-gold/80 tracking-widest">恭贺新禧</div>
               </div>
               
-              <div className="space-y-8">
-                <div className="text-[120px] font-black gold-text leading-tight">{currentWish.zh}</div>
-                <div className="text-3xl font-bold text-white tracking-widest">{currentWish.en}</div>
+              <div className="space-y-6">
+                <div className="text-[100px] font-black gold-text leading-tight">{currentWish.zh}</div>
+                <div className="text-2xl font-bold text-white tracking-widest px-4">{currentWish.en}</div>
               </div>
 
-              <div className="space-y-6">
-                <div className="text-2xl text-festive-gold max-w-md mx-auto leading-relaxed">{currentWish.desc}</div>
-                <div className="text-lg text-festive-gold/60">扫码领取马年好运 @ hutusi.com/2026</div>
+              <div className="space-y-4 px-8">
+                <div className="text-xl text-festive-gold max-w-md mx-auto leading-relaxed">{currentWish.desc}</div>
+                <div className="text-sm text-festive-gold/60">扫码领取马年好运 @ hutusi.com/2026</div>
               </div>
 
               {/* Decorative elements in poster */}
@@ -176,7 +176,7 @@ export default function Home() {
                   <h4 className="text-2xl md:text-3xl font-bold text-white tracking-widest opacity-90">{currentWish.en}</h4>
                   <p className="text-xl md:text-2xl text-festive-gold max-w-xl mx-auto leading-relaxed">{currentWish.desc}</p>
                 </div>
-                <div className="mt-10 flex flex-col sm:flex-row justify-center gap-6">
+                <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-4 px-4">
                   <button 
                     onClick={() => {
                       if (navigator.share) {
@@ -191,21 +191,21 @@ export default function Home() {
                         alert("分享信息已复制！");
                       }
                     }}
-                    className="flex items-center justify-center gap-3 px-10 py-4 bg-festive-gold text-festive-dark-red text-xl font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-xl"
+                    className="flex items-center justify-center gap-2 px-6 py-3 bg-festive-gold text-festive-dark-red text-base font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-lg"
                   >
-                    分享好运 / Share Luck
+                    分享好运 / Share
                   </button>
                   <button 
                     onClick={savePoster}
-                    className="flex items-center justify-center gap-3 px-10 py-4 bg-white text-festive-dark-red text-xl font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-xl"
+                    className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-festive-dark-red text-base font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-lg"
                   >
-                    <Download size={24} /> 保存海报 / Poster
+                    <Download size={20} /> 保存海报 / Poster
                   </button>
                   <button 
                     onClick={handleOpenEnvelope}
-                    className="flex items-center justify-center gap-3 px-10 py-4 border-2 border-festive-gold text-festive-gold text-xl font-bold rounded-full hover:bg-festive-gold/10 transition-colors"
+                    className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-festive-gold text-festive-gold text-base font-bold rounded-full hover:bg-festive-gold/10 transition-colors"
                   >
-                    <Send size={24} /> 再试一次 / Again
+                    <Send size={20} /> 再试一次 / Again
                   </button>
                 </div>
               </motion.div>
