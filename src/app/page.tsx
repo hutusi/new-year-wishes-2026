@@ -84,26 +84,26 @@ export default function Home() {
             className="w-[600px] h-[900px] bg-festive-red p-12 flex flex-col items-center justify-between text-center relative overflow-hidden"
           >
             <div className="absolute inset-0 cny-pattern opacity-10" />
-            <div className="border-8 border-festive-gold w-full h-full flex flex-col items-center justify-between py-16 relative">
-              <div className="space-y-4">
-                <div className="text-3xl font-bold text-festive-gold tracking-[0.5em]">2026 丙午马年</div>
-                <div className="text-xl text-festive-gold/80 tracking-widest">恭贺新禧</div>
+            <div className="border-8 border-festive-gold w-full h-full flex flex-col items-center justify-between py-12 relative">
+              <div className="space-y-2 w-full px-4">
+                <div className="text-xl font-bold text-festive-gold tracking-[0.1em] whitespace-nowrap overflow-hidden">2026 丙午马年 · 恭贺新禧</div>
+                <div className="text-sm text-festive-gold/80 tracking-widest uppercase whitespace-nowrap">Happy Chinese New Year</div>
               </div>
               
-              <div className="space-y-6">
-                <div className={`font-black gold-text leading-tight ${currentWish.zh.length > 3 ? 'text-[80px]' : 'text-[100px]'}`}>
+              <div className="space-y-6 w-full">
+                <div className={`font-black gold-text leading-tight ${currentWish.zh.length > 4 ? 'text-[60px]' : currentWish.zh.length > 3 ? 'text-[70px]' : 'text-[90px]'}`}>
                   {currentWish.zh}
                 </div>
-                <div className="text-xl font-bold text-white tracking-widest px-4 leading-relaxed">
+                <div className="text-lg font-bold text-white tracking-widest px-4 leading-relaxed uppercase">
                   {currentWish.en}
                 </div>
               </div>
 
-              <div className="space-y-4 px-10">
-                <div className="text-lg text-festive-gold max-w-md mx-auto leading-relaxed h-[100px] flex items-center justify-center">
+              <div className="space-y-4 px-4 w-full">
+                <div className="text-lg text-festive-gold w-full whitespace-nowrap overflow-hidden text-ellipsis px-2">
                   {currentWish.desc}
                 </div>
-                <div className="text-xs text-festive-gold/60 mt-8">扫码领取马年好运 @ hutusi.com/2026</div>
+                <div className="text-sm text-festive-gold/60 mt-8 font-medium">访问 hutusi.com/2026 获取好运</div>
               </div>
 
               {/* Decorative elements in poster */}

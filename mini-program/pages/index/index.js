@@ -72,46 +72,33 @@ Page({
           ctx.fillStyle = '#FFD700';
           ctx.font = 'bold 12px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('2026 丙午马年', 150, 40);
-          ctx.fillText('恭贺新禧', 150, 60);
+          ctx.fillText('2026 丙午马年 · 恭贺新禧', 150, 40);
+          
+          ctx.font = '9px sans-serif';
+          ctx.fillText('HAPPY CHINESE NEW YEAR', 150, 55);
 
-          // Draw Wish (Dynamic Font Size)
-          const zhFontSize = this.data.currentWish.zh.length > 3 ? 32 : 40;
+          // Draw Wish (Dynamic Font Size to fit up to 4+ characters)
+          let zhFontSize = 45;
+          if (this.data.currentWish.zh.length > 4) zhFontSize = 30;
+          else if (this.data.currentWish.zh.length > 3) zhFontSize = 35;
+          
           ctx.font = `bold ${zhFontSize}px sans-serif`;
           ctx.fillText(this.data.currentWish.zh, 150, 180);
 
           ctx.font = 'bold 14px sans-serif';
           ctx.fillStyle = '#FFFFFF';
-          // Wrap English Wish if needed
           const enWish = this.data.currentWish.en;
-          ctx.fillText(enWish, 150, 210);
+          ctx.fillText(enWish.toUpperCase(), 150, 220);
 
-          // Draw Desc with Wrapping and better spacing
+          // Draw Desc (Force single line)
           ctx.font = '13px sans-serif';
           ctx.fillStyle = '#FFD700';
           const desc = this.data.currentWish.desc;
-          const maxWidth = 220;
-          const lineHeight = 18;
-          
-          let line = '';
-          let y = 260;
-          
-          for (let i = 0; i < desc.length; i++) {
-            const testLine = line + desc[i];
-            const metrics = ctx.measureText(testLine);
-            if (metrics.width > maxWidth && i > 0) {
-              ctx.fillText(line, 150, y);
-              line = desc[i];
-              y += lineHeight;
-            } else {
-              line = testLine;
-            }
-          }
-          ctx.fillText(line, 150, y);
+          ctx.fillText(desc, 150, 280);
 
-          ctx.font = '10px sans-serif';
-          ctx.globalAlpha = 0.5;
-          ctx.fillText('微信小程序：2026马年贺新春', 150, 410);
+          ctx.font = '11px sans-serif';
+          ctx.globalAlpha = 0.6;
+          ctx.fillText('访问 hutusi.com/2026 获取好运', 150, 420);
 
           // Save to Album
           wx.canvasToTempFilePath({
