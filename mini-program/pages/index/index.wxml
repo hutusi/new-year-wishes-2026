@@ -1,5 +1,12 @@
 <view class="container">
   <view class="cny-pattern"></view>
+  
+  <!-- Ambient Falling Elements -->
+  <view class="falling-elements">
+    <view wx:for="{{15}}" wx:key="index" class="element" style="left: {{index * 7}}%; animation-delay: {{index * 0.5}}s; animation-duration: {{10 + index % 5}}s;">
+      {{index % 2 == 0 ? '🏮' : '🧧'}}
+    </view>
+  </view>
 
   <!-- Traditional Lanterns -->
   <view class="lantern left">

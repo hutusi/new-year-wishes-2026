@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Gift, Heart, Star, Send, Download, Image as ImageIcon, Loader2 } from "lucide-react";
+import confetti from "canvas-confetti";
 
 const WISHES = [
   { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "祝您身体健康，精力充沛！" },
@@ -55,11 +56,62 @@ const Lantern = ({ delay = 0, side = "left" }) => (
   </motion.div>
 );
 
+const BackgroundEffects = () => {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {[...Array(20)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute text-festive-gold/20"
+          initial={{ 
+            top: -20, 
+            left: `${Math.random() * 100}%`,
+            scale: Math.random() * 0.5 + 0.5,
+            rotate: Math.random() * 360
+          }}
+          animate={{ 
+            top: "110%",
+            rotate: 360
+          }}
+          transition={{ 
+            duration: Math.random() * 10 + 10, 
+            repeat: Infinity, 
+            ease: "linear",
+            delay: Math.random() * 10
+          }}
+        >
+          {i % 2 === 0 ? "🏮" : "🧧"}
+        </motion.div>
+      ))}
+    </div>
+  );
+};
+
 export default function Home() {
   const [currentWish, setCurrentWish] = useState<typeof WISHES[0] | null>(null);
   const [isOpening, setIsOpening] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const posterRef = useRef<HTMLDivElement>(null);
+
+  const triggerFireworks = () => {
+    const duration = 3 * 1000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+    const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
+
+    const interval: any = setInterval(function() {
+      const timeLeft = animationEnd - Date.now();
+
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+
+      const particleCount = 50 * (timeLeft / duration);
+      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+    }, 250);
+  };
 
   const handleOpenEnvelope = () => {
     setIsOpening(true);
@@ -67,6 +119,7 @@ export default function Home() {
       const randomWish = WISHES[Math.floor(Math.random() * WISHES.length)];
       setCurrentWish(randomWish);
       setIsOpening(false);
+      triggerFireworks();
     }, 1000);
   };
 
@@ -94,6 +147,7 @@ export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden flex flex-col items-center justify-center p-4 bg-festive-red">
       <div className="absolute inset-0 cny-pattern pointer-events-none opacity-20" />
+      <BackgroundEffects />
       
       {/* Hidden Poster for Generation */}
       {currentWish && (
