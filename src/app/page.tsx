@@ -191,15 +191,19 @@ export default function Home() {
                 <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 px-4">
                   <button 
                     onClick={() => {
+                      const shareText = `我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！`;
+                      const shareUrl = window.location.origin + '/2026';
+                      const fullMessage = `${shareText} ${shareUrl}`;
+                      
                       if (navigator.share) {
                         navigator.share({
-                          title: '马年大吉',
-                          text: `我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！`,
-                          url: window.location.origin + '/2026',
+                          text: fullMessage,
+                        }).catch(() => {
+                          navigator.clipboard.writeText(fullMessage);
+                          alert("分享信息已复制！");
                         });
                       } else {
-                        const shareUrl = window.location.origin + '/2026';
-                        navigator.clipboard.writeText(`我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！ ${shareUrl}`);
+                        navigator.clipboard.writeText(fullMessage);
                         alert("分享信息已复制！");
                       }
                     }}
