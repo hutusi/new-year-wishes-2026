@@ -54,7 +54,7 @@ Page({
 
   onShareAppMessage() {
     return {
-      title: '2026马年贺新春 - 領取您的專屬祝福',
+      title: '2026马年贺新春 - 领取您的专属祝福',
       path: '/pages/index/index',
       imageUrl: '/assets/share-cover.png' // You can add this later
     };

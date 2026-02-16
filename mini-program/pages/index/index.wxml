@@ -4,7 +4,7 @@
   <view class="header" wx:if="{{!currentWish}}">
     <text class="subtitle">2026 丙午马年</text>
     <text class="title">新年快乐</text>
-    <text class="english-title">Happy Lunar New Year!</text>
+    <text class="english-title">Happy Chinese New Year!</text>
   </view>
 
   <view class="horse-container {{currentWish ? 'mini' : ''}}">
@@ -22,7 +22,7 @@
       <view class="coin-hole {{isOpening ? 'spinning' : ''}}">
         <text class="coin-text">福</text>
       </view>
-      <text class="envelope-label">點擊領取馬年祝福</text>
+      <text class="envelope-label">点击领取马年祝福</text>
       <text class="envelope-hint">Click to receive a wish</text>
     </view>
   </view>

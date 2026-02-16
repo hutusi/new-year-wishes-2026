@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "2026 Year of the Horse - Lunar New Year Wishes",
+  title: "2026 Year of the Horse - Chinese New Year Wishes",
   description: "Send and receive festive wishes for the Year of the Horse 2026.",
 };
 

@@ -65,7 +65,7 @@ export default function Home() {
             新年快乐
           </h1>
           <p className="text-xl md:text-2xl text-festive-gold/90 font-medium italic">
-            Happy Lunar New Year!
+            Happy Chinese New Year!
           </p>
         </motion.div>
 
@@ -97,7 +97,7 @@ export default function Home() {
                     <Gift size={40} className="group-hover:scale-110 transition-transform" />
                   )}
                 </div>
-                <span className="text-2xl font-bold text-festive-gold">點擊領取馬年祝福</span>
+                <span className="text-2xl font-bold text-festive-gold">点击领取马年祝福</span>
                 <span className="text-sm text-festive-gold/80 italic">Click to receive a Horse Year wish</span>
               </button>
             </motion.div>
