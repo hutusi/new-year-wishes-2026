@@ -307,13 +307,6 @@ export default function Home() {
           <p>© 2026 丙午马年 · 岁序更新 · 福满乾坤</p>
         </footer>
       </main>
-
-      <div className="fixed bottom-10 left-10 space-y-3 opacity-30 hover:opacity-100 transition-opacity cursor-pointer hidden sm:block">
-        {[...Array(6)].map((_, i) => (
-          <div key={i} className="w-5 h-12 bg-festive-dark-red border border-festive-gold rounded-sm shadow-md" />
-        ))}
-        <div className="w-1 h-16 bg-festive-gold mx-auto" />
-      </div>
     </div>
   );
 }
