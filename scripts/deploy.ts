@@ -41,12 +41,10 @@ try {
   console.log(`📦 Syncing files to ${remotePath}...`);
   await $`sshpass -p ${password} rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" out/ ${user}@${host}:${remotePath}`;
 
-  console.log("
-✅ Deployment successful!");
+  console.log("\n✅ Deployment successful!");
   console.log(`Visit your site at: https://hutusi.com/2026`);
 } catch (error) {
-  console.error("
-❌ Deployment failed:");
+  console.error("\n❌ Deployment failed:");
   console.error(error);
   process.exit(1);
 }
