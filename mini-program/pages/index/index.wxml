@@ -21,15 +21,6 @@
     <text class="english-title">HAPPY CHINESE NEW YEAR</text>
   </view>
 
-  <view class="horse-container {{currentWish ? 'mini' : ''}}">
-    <svg width="200" height="200" viewBox="0 0 200 200" class="horse-svg">
-      <path d="M40,150 C60,130 90,120 120,130 C150,140 170,110 160,80 C155,60 140,40 110,40 C80,40 70,70 65,95 C60,120 40,130 30,140" fill="none" stroke="#FFD700" stroke-width="6" stroke-linecap="round" />
-      <path d="M110,40 C120,20 145,25 155,45 C150,45 130,45 125,55" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="round" />
-      <path d="M70,135 L60,170 M100,135 L110,175 M135,138 L145,172" stroke="#FFD700" stroke-width="4" stroke-linecap="round" />
-      <circle cx="105" cy="65" r="2" fill="#FFD700" />
-    </svg>
-  </view>
-
   <view class="envelope-section" wx:if="{{!currentWish}}">
     <view class="red-envelope" bindtap="handleOpenEnvelope">
       <view class="coin-hole {{isOpening ? 'spinning' : ''}}">

@@ -94,9 +94,11 @@
   margin: 0;
 }
 
-.horse-svg {
-  width: 450rpx;
-  height: 450rpx;
+.horse-char {
+  font-size: 300rpx;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 0 10rpx 30rpx rgba(0,0,0,0.5);
 }
 
 .red-envelope {

@@ -13,35 +13,6 @@ const WISHES = [
   { zh: "福星高照", en: "Lucky Star Shines Bright", desc: "祝您好运常在，福气满盈！" },
 ];
 
-const ElegantHorse = () => (
-  <svg viewBox="0 0 200 200" className="w-64 h-64 md:w-80 md:h-80 drop-shadow-2xl">
-    <defs>
-      <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFD700" />
-        <stop offset="100%" stopColor="#B8860B" />
-      </linearGradient>
-    </defs>
-    {/* Artistic Calligraphic Horse Body */}
-    <path 
-      d="M40,150 C60,130 90,120 120,130 C150,140 170,110 160,80 C155,60 140,40 110,40 C80,40 70,70 65,95 C60,120 40,130 30,140" 
-      fill="none" stroke="url(#goldGradient)" strokeWidth="6" strokeLinecap="round" 
-    />
-    <path 
-      d="M110,40 C120,20 145,25 155,45 C150,45 130,45 125,55" 
-      fill="none" stroke="url(#goldGradient)" strokeWidth="4" strokeLinecap="round" 
-    />
-    <path 
-      d="M150,85 C170,85 185,100 180,120 C175,135 155,145 140,140" 
-      fill="none" stroke="url(#goldGradient)" strokeWidth="3" strokeLinecap="round" opacity="0.6"
-    />
-    <path 
-      d="M70,135 L60,170 M100,135 L110,175 M135,138 L145,172 M55,130 L45,165" 
-      stroke="url(#goldGradient)" strokeWidth="4" strokeLinecap="round"
-    />
-    <circle cx="105" cy="65" r="2" fill="#FFD700" />
-  </svg>
-);
-
 const Lantern = ({ delay = 0, side = "left" }) => (
   <motion.div 
     className={`absolute top-0 ${side === "left" ? "left-10" : "right-10"} hidden lg:flex flex-col items-center`}
@@ -102,15 +73,6 @@ export default function Home() {
           <p className="text-lg md:text-xl text-festive-gold/80 font-medium tracking-widest">
             HAPPY CHINESE NEW YEAR
           </p>
-        </motion.div>
-
-        <motion.div
-          className="flex justify-center py-4"
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.3 }}
-        >
-          <ElegantHorse />
         </motion.div>
 
         <div className="flex flex-col items-center mt-8">
