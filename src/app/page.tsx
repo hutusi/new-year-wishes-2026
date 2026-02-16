@@ -32,38 +32,43 @@ const WISHES = [
   { zh: "策马驰骋", en: "Ride with Speed", desc: "祝您人生如画，纵马驰骋！" },
 ];
 
-const Lantern = ({ delay = 0, x = "10%" }) => (
+const Lantern = ({ delay = 0, side = "left" }) => (
   <motion.div 
-    className="absolute top-0 flex flex-col items-center z-0 pointer-events-none"
-    style={{ left: x }}
+    className={`absolute top-0 ${side === "left" ? "left-8 md:left-16" : "right-8 md:right-16"} flex flex-col items-center z-0 pointer-events-none opacity-20`}
     animate={{ 
-      rotate: [ -5, 5, -5 ],
+      y: [0, 8, 0],
     }}
-    transition={{ 
-      rotate: { duration: 4, repeat: Infinity, ease: "easeInOut", delay }
-    }}
+    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay }}
   >
-    <div className="w-1 h-24 bg-festive-gold/60" />
-    <div className="relative w-20 h-24 bg-festive-dark-red rounded-3xl border-2 border-festive-gold shadow-[0_0_20px_rgba(255,215,0,0.3)] flex items-center justify-center">
-      <div className="font-bold text-festive-gold text-2xl">福</div>
-      {/* Lantern Tassels */}
-      <div className="absolute -bottom-8 flex gap-1.5">
-        <div className="w-1 h-10 bg-festive-gold/80 rounded-full" />
-        <div className="w-1 h-12 bg-festive-gold rounded-full" />
-        <div className="w-1 h-10 bg-festive-gold/80 rounded-full" />
+    {/* Hanging Line */}
+    <div className="w-0.5 h-20 md:h-32 bg-festive-gold/60" />
+    
+    {/* Top Cap */}
+    <div className="w-6 md:w-8 h-1.5 bg-festive-gold/80 rounded-t-sm" />
+    
+    {/* Oval Body */}
+    <div className="relative w-12 md:w-16 h-16 md:h-20 bg-festive-dark-red rounded-full border border-festive-gold/60 overflow-hidden shadow-inner">
+      {/* Subtle vertical ribs */}
+      <div className="absolute inset-0 flex justify-around px-1.5 opacity-10">
+        <div className="w-px h-full bg-festive-gold" />
+        <div className="w-px h-full bg-festive-gold" />
       </div>
     </div>
+    
+    {/* Bottom Cap */}
+    <div className="w-6 md:w-8 h-1.5 bg-festive-gold/80 rounded-b-sm" />
+    
+    {/* Single Elegant Tassel Line */}
+    <div className="w-0.5 h-16 md:h-24 bg-festive-gold/60" />
   </motion.div>
 );
 
 const BackgroundEffects = () => {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {/* Hanging Lanterns */}
-      <Lantern x="8%" delay={0} />
-      <Lantern x="28%" delay={1} />
-      <Lantern x="72%" delay={2} />
-      <Lantern x="92%" delay={0.5} />
+      {/* Restored Side Lanterns */}
+      <Lantern side="left" delay={0} />
+      <Lantern side="right" delay={1} />
       
       {/* Falling Red Envelopes */}
       {[...Array(15)].map((_, i) => (

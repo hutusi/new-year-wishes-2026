@@ -12,29 +12,84 @@
 .envelope-item {
   position: absolute;
   top: -100rpx;
-  font-size: 70rpx;
-  opacity: 0.4;
+  font-size: 60rpx;
+  opacity: 0.3;
   animation: fall linear infinite;
-}
-
-.lantern-item {
-  position: absolute;
-  top: 0;
-  font-size: 80rpx;
-  opacity: 0.5;
-  animation: sway ease-in-out infinite;
-  transform-origin: top center;
-}
-
-@keyframes sway {
-  0% { transform: rotate(-8deg); }
-  50% { transform: rotate(8deg); }
-  100% { transform: rotate(-8deg); }
 }
 
 @keyframes fall {
   0% { transform: translateY(0) rotate(0); }
   100% { transform: translateY(125vh) rotate(360deg); }
+}
+
+/* Side Lanterns */
+.lantern {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: top center;
+  z-index: 5;
+}
+
+/* Side Lanterns */
+.lantern {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: float-vertical 6s ease-in-out infinite;
+  z-index: 1;
+  opacity: 0.2;
+}
+
+.lantern.left { left: 60rpx; }
+.lantern.right { right: 60rpx; animation-delay: 1s; }
+
+.lantern-hanging-line {
+  width: 2rpx;
+  height: 150rpx;
+  background-color: #FFD700;
+  opacity: 0.5;
+}
+
+.lantern-cap-top {
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #FFD700;
+  opacity: 0.8;
+}
+
+.lantern-oval-body {
+  width: 80rpx;
+  height: 100rpx;
+  background-color: #8B0000;
+  border: 2rpx solid rgba(255, 215, 0, 0.5);
+  border-radius: 50%;
+  box-shadow: inset 0 0 20rpx rgba(0,0,0,0.2);
+}
+
+.lantern-cap-bottom {
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #FFD700;
+  opacity: 0.8;
+}
+
+.lantern-single-tassel {
+  width: 2rpx;
+  height: 120rpx;
+  background-color: #FFD700;
+  opacity: 0.5;
+}
+
+@keyframes float-vertical {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(15rpx); }
+  100% { transform: translateY(0); }
 }
 
 .header {

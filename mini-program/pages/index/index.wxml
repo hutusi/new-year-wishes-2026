@@ -3,26 +3,25 @@
   
   <!-- Ambient Falling/Rising Elements -->
   <view class="ambient-elements">
-    <view wx:for="{{8}}" wx:key="index" class="envelope-item" style="left: {{index * 12 + 5}}%; animation-delay: {{index * 1.2}}s; animation-duration: {{12 + index % 5}}s;">
+    <view wx:for="{{12}}" wx:key="index" class="envelope-item" style="left: {{index * 8 + 2}}%; animation-delay: {{index * 0.8}}s; animation-duration: {{10 + index % 5}}s;">
       🧧
-    </view>
-    <view wx:for="{{6}}" wx:key="index" class="lantern-item" style="left: {{index * 15 + 10}}%; animation-delay: {{index * 2}}s; animation-duration: {{18 + index % 5}}s;">
-      🏮
     </view>
   </view>
 
-  <!-- Traditional Lanterns -->
+  <!-- Side Lanterns -->
   <view class="lantern left">
-    <view class="lantern-line"></view>
-    <view class="lantern-body">福</view>
-    <view class="lantern-bottom"></view>
-    <view class="lantern-tassel"></view>
+    <view class="lantern-hanging-line"></view>
+    <view class="lantern-cap-top"></view>
+    <view class="lantern-oval-body"></view>
+    <view class="lantern-cap-bottom"></view>
+    <view class="lantern-single-tassel"></view>
   </view>
   <view class="lantern right">
-    <view class="lantern-line"></view>
-    <view class="lantern-body">福</view>
-    <view class="lantern-bottom"></view>
-    <view class="lantern-tassel"></view>
+    <view class="lantern-hanging-line"></view>
+    <view class="lantern-cap-top"></view>
+    <view class="lantern-oval-body"></view>
+    <view class="lantern-cap-bottom"></view>
+    <view class="lantern-single-tassel"></view>
   </view>
 
   <view class="header" wx:if="{{!currentWish}}">
