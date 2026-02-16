@@ -1,0 +1,163 @@
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.subtitle {
+  font-size: 32rpx;
+  font-weight: bold;
+  letter-spacing: 10rpx;
+}
+
+.title {
+  font-size: 80rpx;
+  font-weight: 900;
+  color: #FFD700;
+  text-shadow: 0 4rpx 10rpx rgba(0,0,0,0.3);
+  margin: 10rpx 0;
+}
+
+.english-title {
+  font-size: 30rpx;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.horse-container {
+  margin: 40rpx 0;
+  transition: all 0.5s ease;
+}
+
+.horse-container.mini {
+  transform: scale(0.6);
+  margin: 0;
+}
+
+.horse-svg {
+  width: 400rpx;
+  height: 400rpx;
+}
+
+.red-envelope {
+  background-color: #8B0000;
+  width: 500rpx;
+  height: 600rpx;
+  border: 8rpx solid #FFD700;
+  border-radius: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20rpx 40rpx rgba(0,0,0,0.4);
+}
+
+.coin-hole {
+  width: 160rpx;
+  height: 160rpx;
+  background-color: #FFD700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.coin-text {
+  color: #8B0000;
+  font-size: 80rpx;
+  font-weight: bold;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.envelope-label {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.envelope-hint {
+  font-size: 24rpx;
+  opacity: 0.7;
+}
+
+.wish-card {
+  width: 650rpx;
+  padding: 60rpx 40rpx;
+  background-color: rgba(255, 215, 0, 0.1);
+  border: 2rpx solid #FFD700;
+  border-radius: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(10rpx);
+}
+
+.wish-zh {
+  font-size: 100rpx;
+  font-weight: 900;
+  margin-bottom: 20rpx;
+}
+
+.wish-en {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.wish-desc {
+  font-size: 32rpx;
+  line-height: 1.5;
+  opacity: 0.9;
+  margin-bottom: 60rpx;
+}
+
+.btn-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn {
+  font-size: 28rpx;
+  padding: 0 40rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background-color: #FFD700;
+  color: #8B0000;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #FFD700;
+  border: 2rpx solid #FFD700;
+}
+
+.close-btn {
+  margin-top: 40rpx;
+  font-size: 28rpx;
+  text-decoration: underline;
+  opacity: 0.6;
+}
+
+.footer {
+  position: absolute;
+  bottom: 40rpx;
+  font-size: 24rpx;
+  opacity: 0.4;
+}

@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="cny-pattern"></view>
+
+  <view class="header" wx:if="{{!currentWish}}">
+    <text class="subtitle">2026 丙午马年</text>
+    <text class="title">新年快乐</text>
+    <text class="english-title">Happy Lunar New Year!</text>
+  </view>
+
+  <view class="horse-container {{currentWish ? 'mini' : ''}}">
+    <svg width="200" height="200" viewBox="0 0 200 200" class="horse-svg">
+      <path d="M40,160 Q60,140 80,140 L120,140 Q140,140 160,160 L160,170 L40,170 Z" fill="#FFD700" />
+      <path d="M80,140 L70,80 Q70,40 110,40 Q130,40 140,60 L150,140 Z" fill="#FFD700" />
+      <path d="M110,40 Q140,20 160,40 L150,60 Q140,50 110,40" fill="#FFD700" />
+      <circle cx="100" cy="70" r="5" fill="black" />
+    </svg>
+  </view>
+
+  <!-- Red Envelope Section -->
+  <view class="envelope-section" wx:if="{{!currentWish}}">
+    <view class="red-envelope" bindtap="handleOpenEnvelope">
+      <view class="coin-hole {{isOpening ? 'spinning' : ''}}">
+        <text class="coin-text">福</text>
+      </view>
+      <text class="envelope-label">點擊領取馬年祝福</text>
+      <text class="envelope-hint">Click to receive a wish</text>
+    </view>
+  </view>
+
+  <!-- Wish Reveal Section -->
+  <view class="wish-card" wx:if="{{currentWish}}">
+    <text class="wish-zh">{{currentWish.zh}}</text>
+    <text class="wish-en">{{currentWish.en}}</text>
+    <text class="wish-desc">{{currentWish.desc}}</text>
+    
+    <view class="btn-group">
+      <button class="btn btn-primary" bindtap="handleOpenEnvelope">换一个</button>
+      <button class="btn btn-secondary" bindtap="copyWish">复制祝福</button>
+    </view>
+    
+    <text class="close-btn" bindtap="handleClose">返回</text>
+  </view>
+
+  <view class="footer" wx:if="{{!currentWish}}">
+    <text>© 2026 Year of the Horse</text>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#D70000",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "2026马年贺新春",
+    "backgroundColor": "#D70000",
+    "backgroundTextStyle": "light"
+  },
+  "sitemapLocation": "sitemap.json"
+}
