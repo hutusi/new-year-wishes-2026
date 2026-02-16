@@ -47,7 +47,8 @@ const Lantern = ({ delay = 0, side = "left" }) => (
     <div className="w-6 md:w-8 h-1.5 bg-festive-gold/80 rounded-t-sm" />
     
     {/* Oval Body */}
-    <div className="relative w-12 md:w-16 h-16 md:h-20 bg-festive-dark-red rounded-full border border-festive-gold/60 overflow-hidden shadow-inner">
+    <div className="relative w-12 md:w-16 h-16 md:h-20 bg-festive-dark-red rounded-full border border-festive-gold/60 overflow-hidden shadow-inner flex items-center justify-center">
+      <span className="text-festive-gold/80 font-black text-xl md:text-2xl select-none drop-shadow-sm">春</span>
       {/* Subtle vertical ribs */}
       <div className="absolute inset-0 flex justify-around px-1.5 opacity-10">
         <div className="w-px h-full bg-festive-gold" />

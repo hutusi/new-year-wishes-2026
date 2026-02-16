@@ -12,14 +12,14 @@
   <view class="lantern left">
     <view class="lantern-hanging-line"></view>
     <view class="lantern-cap-top"></view>
-    <view class="lantern-oval-body"></view>
+    <view class="lantern-oval-body">春</view>
     <view class="lantern-cap-bottom"></view>
     <view class="lantern-single-tassel"></view>
   </view>
   <view class="lantern right">
     <view class="lantern-hanging-line"></view>
     <view class="lantern-cap-top"></view>
-    <view class="lantern-oval-body"></view>
+    <view class="lantern-oval-body">春</view>
     <view class="lantern-cap-bottom"></view>
     <view class="lantern-single-tassel"></view>
   </view>
