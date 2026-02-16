@@ -207,11 +207,9 @@ export default function Home() {
                           text: fullMessage,
                         }).catch(() => {
                           navigator.clipboard.writeText(fullMessage);
-                          alert("分享信息已复制！");
                         });
                       } else {
                         navigator.clipboard.writeText(fullMessage);
-                        alert("分享信息已复制！");
                       }
                     }}
                     className="flex items-center justify-center gap-2 px-5 py-2.5 bg-festive-gold text-festive-dark-red text-sm font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-lg"
