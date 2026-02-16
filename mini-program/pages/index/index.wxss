@@ -1,5 +1,5 @@
-/* Ambient Elements */
-.ambient-elements {
+/* Falling Envelopes */
+.falling-container {
   position: absolute;
   top: 0;
   left: 0;
@@ -9,17 +9,35 @@
   z-index: 1;
 }
 
-.envelope-item {
+.falling-env {
   position: absolute;
-  top: -100rpx;
+  top: -80rpx;
   font-size: 60rpx;
-  opacity: 0.3;
-  animation: fall linear infinite;
+  opacity: 0.4;
+  animation: fall-to-floor linear forwards;
 }
 
-@keyframes fall {
+@keyframes fall-to-floor {
   0% { transform: translateY(0) rotate(0); }
-  100% { transform: translateY(125vh) rotate(360deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Piled Envelopes */
+.piled-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100rpx;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.landed-env {
+  position: absolute;
+  bottom: -10rpx;
+  font-size: 60rpx;
+  opacity: 0.2;
 }
 
 /* Side Lanterns */

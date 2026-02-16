@@ -28,15 +28,47 @@ const WISHES = [
 Page({
   data: {
     currentWish: null,
-    isOpening: false
+    isOpening: false,
+    fallingEnvelopes: [],
+    landedEnvelopes: []
   },
 
   onLoad() {
+    this.startFalling();
     // Enable sharing
     wx.showShareMenu({
       withShareTicket: true,
       menus: ['shareAppMessage', 'shareTimeline']
     });
+  },
+
+  startFalling() {
+    let id = 0;
+    const createEnv = () => {
+      const newEnv = {
+        id: id++,
+        left: Math.random() * 90 + '%',
+        duration: Math.random() * 3 + 5
+      };
+      
+      this.setData({
+        fallingEnvelopes: [...this.data.fallingEnvelopes.slice(-10), newEnv]
+      });
+
+      setTimeout(() => {
+        const landed = {
+          id: newEnv.id,
+          left: newEnv.left,
+          rotate: Math.random() * 90 - 45
+        };
+        this.setData({
+          landedEnvelopes: [...this.data.landedEnvelopes.slice(-20), landed]
+        });
+      }, newEnv.duration * 1000);
+    };
+
+    setInterval(createEnv, 2000);
+    for(let i=0; i<5; i++) setTimeout(createEnv, i * 1000);
   },
 
   handleOpenEnvelope() {

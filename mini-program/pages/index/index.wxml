@@ -1,9 +1,16 @@
 <view class="container">
   <view class="cny-pattern"></view>
   
-  <!-- Ambient Falling/Rising Elements -->
-  <view class="ambient-elements">
-    <view wx:for="{{12}}" wx:key="index" class="envelope-item" style="left: {{index * 8 + 2}}%; animation-delay: {{index * 0.8}}s; animation-duration: {{10 + index % 5}}s;">
+  <!-- Falling Envelopes -->
+  <view class="falling-container">
+    <view wx:for="{{fallingEnvelopes}}" wx:key="id" class="falling-env" style="left: {{item.left}}; animation-duration: {{item.duration}}s;">
+      🧧
+    </view>
+  </view>
+
+  <!-- Piled Envelopes -->
+  <view class="piled-container">
+    <view wx:for="{{landedEnvelopes}}" wx:key="id" class="landed-env" style="left: {{item.left}}; transform: rotate({{item.rotate}}deg);">
       🧧
     </view>
   </view>

@@ -65,36 +65,91 @@ const Lantern = ({ delay = 0, side = "left" }) => (
 );
 
 const BackgroundEffects = () => {
+  const [landedEnvelopes, setLandedEnvelopes] = useState<{ id: number; x: string; rotate: number; scale: number }[]>([]);
+  const [activeEnvelopes, setActiveEnvelopes] = useState<{ id: number; x: string; delay: number }[]>([]);
+  const envelopeCount = useRef(0);
+
+  useEffect(() => {
+    // Initial batch of falling envelopes
+    const initial = [...Array(10)].map((_, i) => ({
+      id: envelopeCount.current++,
+      x: `${Math.random() * 90 + 5}%`,
+      delay: Math.random() * 10
+    }));
+    setActiveEnvelopes(initial);
+
+    // Periodically add new falling envelopes
+    const interval = setInterval(() => {
+      setActiveEnvelopes(prev => [
+        ...prev.slice(-15), // Keep a reasonable number of active ones
+        { id: envelopeCount.current++, x: `${Math.random() * 90 + 5}%`, delay: 0 }
+      ]);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleLanded = (env: { id: number; x: string }) => {
+    setLandedEnvelopes(prev => [
+      ...prev.slice(-40), // Limit total landed to 40 for performance
+      { 
+        id: env.id, 
+        x: env.x, 
+        rotate: Math.random() * 90 - 45, 
+        scale: Math.random() * 0.3 + 0.7 
+      }
+    ]);
+  };
+
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {/* Restored Side Lanterns */}
+      {/* Falling Red Envelopes */}
+      <AnimatePresence>
+        {activeEnvelopes.map((env) => (
+          <motion.div
+            key={`active-${env.id}`}
+            className="absolute text-4xl md:text-5xl z-10"
+            initial={{ top: -100, left: env.x, rotate: 0, opacity: 0.6 }}
+            animate={{ 
+              top: "92vh",
+              rotate: 360,
+              opacity: 0.6,
+              x: [0, 20, -20, 0]
+            }}
+            transition={{ 
+              top: { duration: 8, ease: "linear", delay: env.delay },
+              rotate: { duration: 8, ease: "linear", delay: env.delay },
+              opacity: { duration: 0.5 },
+              x: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+            }}
+            onAnimationComplete={() => handleLanded(env)}
+          >
+            🧧
+          </motion.div>
+        ))}
+      </AnimatePresence>
+
+      {/* Piled Up Envelopes at Bottom */}
+      <div className="absolute bottom-[-10px] left-0 w-full h-20 flex flex-wrap justify-center overflow-visible">
+        {landedEnvelopes.map((env) => (
+          <motion.div
+            key={`landed-${env.id}`}
+            className="absolute bottom-0 text-4xl md:text-5xl"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 0.4, scale: env.scale, y: -Math.random() * 10 }}
+            style={{ 
+              left: env.x, 
+              rotate: `${env.rotate}deg`,
+            }}
+          >
+            🧧
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Hanging Side Lanterns */}
       <Lantern side="left" delay={0} />
       <Lantern side="right" delay={1} />
-      
-      {/* Falling Red Envelopes */}
-      {[...Array(15)].map((_, i) => (
-        <motion.div
-          key={`env-${i}`}
-          className="absolute text-4xl md:text-5xl opacity-40 filter drop-shadow-md"
-          initial={{ 
-            top: -100, 
-            left: `${Math.random() * 100}%`,
-            rotate: Math.random() * 360
-          }}
-          animate={{ 
-            top: "110vh",
-            rotate: 720,
-            x: [0, 30, -30, 0]
-          }}
-          transition={{ 
-            top: { duration: 10 + Math.random() * 8, repeat: Infinity, ease: "linear", delay: Math.random() * 10 },
-            rotate: { duration: 10 + Math.random() * 8, repeat: Infinity, ease: "linear", delay: Math.random() * 10 },
-            x: { duration: 3 + Math.random() * 2, repeat: Infinity, ease: "easeInOut" }
-          }}
-        >
-          🧧
-        </motion.div>
-      ))}
     </div>
   );
 };
