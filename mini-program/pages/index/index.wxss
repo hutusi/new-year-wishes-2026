@@ -228,6 +228,12 @@
   box-shadow: 0 10rpx 20rpx rgba(255,215,0,0.3);
 }
 
+.btn-highlight {
+  background-color: #ffffff;
+  color: #8B0000;
+  box-shadow: 0 10rpx 20rpx rgba(255,255,255,0.2);
+}
+
 .btn-secondary {
   background-color: transparent;
   color: #FFD700;

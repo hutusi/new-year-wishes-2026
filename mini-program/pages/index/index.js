@@ -44,6 +44,83 @@ Page({
     this.setData({ currentWish: null });
   },
 
+  async savePoster() {
+    wx.showLoading({ title: '生成中...' });
+    try {
+      const query = wx.createSelectorQuery();
+      query.select('#posterCanvas')
+        .fields({ node: true, size: true })
+        .exec(async (res) => {
+          const canvas = res[0].node;
+          const ctx = canvas.getContext('2d');
+          const dpr = wx.getSystemInfoSync().pixelRatio;
+          
+          canvas.width = res[0].width * dpr;
+          canvas.height = res[0].height * dpr;
+          ctx.scale(dpr, dpr);
+
+          // Draw Background
+          ctx.fillStyle = '#D70000';
+          ctx.fillRect(0, 0, 300, 450);
+
+          // Draw Border
+          ctx.strokeStyle = '#FFD700';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(10, 10, 280, 430);
+
+          // Draw Header
+          ctx.fillStyle = '#FFD700';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('2026 丙午马年', 150, 40);
+          ctx.fillText('恭贺新禧', 150, 60);
+
+          // Draw Wish
+          ctx.font = 'bold 40px sans-serif';
+          ctx.fillText(this.data.currentWish.zh, 150, 200);
+
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(this.data.currentWish.en, 150, 240);
+
+          // Draw Desc (Simple multi-line wrap for desc)
+          ctx.font = '14px sans-serif';
+          ctx.fillStyle = '#FFD700';
+          const desc = this.data.currentWish.desc;
+          ctx.fillText(desc, 150, 300);
+
+          ctx.font = '10px sans-serif';
+          ctx.globalAlpha = 0.6;
+          ctx.fillText('微信小程序：2026马年贺新春', 150, 420);
+
+          // Save to Album
+          wx.canvasToTempFilePath({
+            canvas: canvas,
+            success: (res) => {
+              wx.saveImageToPhotosAlbum({
+                filePath: res.tempFilePath,
+                success: () => {
+                  wx.hideLoading();
+                  wx.showToast({ title: '已保存到相册', icon: 'success' });
+                },
+                fail: () => {
+                  wx.hideLoading();
+                  wx.showModal({ title: '提示', content: '保存失败，请检查相册权限' });
+                }
+              });
+            },
+            fail: () => {
+              wx.hideLoading();
+              wx.showToast({ title: '生成失败', icon: 'none' });
+            }
+          });
+        });
+    } catch (err) {
+      wx.hideLoading();
+      console.error(err);
+    }
+  },
+
   copyWish() {
     const wish = this.data.currentWish;
     const text = `${wish.zh} - ${wish.en}: ${wish.desc}`;

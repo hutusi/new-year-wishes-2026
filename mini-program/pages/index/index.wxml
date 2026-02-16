@@ -38,11 +38,14 @@
     
     <view class="btn-group">
       <button class="btn btn-primary" open-type="share">分享好运</button>
+      <button class="btn btn-highlight" bindtap="savePoster">保存海报</button>
       <button class="btn btn-secondary" bindtap="handleOpenEnvelope">再试一次</button>
     </view>
     
     <text class="close-btn" bindtap="handleClose">返回 / Back</text>
   </view>
+
+  <canvas type="2d" id="posterCanvas" style="width: 300px; height: 450px; position: fixed; left: -9999px;"></canvas>
 
   <view class="footer" wx:if="{{!currentWish}}">
     <text>© 2026 丙午马年 · 岁序更新</text>

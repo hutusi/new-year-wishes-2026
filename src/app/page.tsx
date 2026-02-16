@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Gift, Heart, Star, Send } from "lucide-react";
+import { Sparkles, Gift, Heart, Star, Send, Download, Image as ImageIcon } from "lucide-react";
+import { toPng } from "html-to-image";
 
 const WISHES = [
   { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "祝您身体健康，精力充沛！" },
@@ -46,6 +47,7 @@ const Lantern = ({ delay = 0, side = "left" }) => (
 export default function Home() {
   const [currentWish, setCurrentWish] = useState<typeof WISHES[0] | null>(null);
   const [isOpening, setIsOpening] = useState(false);
+  const posterRef = useRef<HTMLDivElement>(null);
 
   const handleOpenEnvelope = () => {
     setIsOpening(true);
@@ -56,10 +58,58 @@ export default function Home() {
     }, 1000);
   };
 
+  const savePoster = async () => {
+    if (posterRef.current === null) return;
+    try {
+      const dataUrl = await toPng(posterRef.current, { cacheBust: true });
+      const link = document.createElement('a');
+      link.download = `马年祝福-${currentWish?.zh}.png`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error('Failed to generate poster', err);
+      alert("生成海报失败，请稍后再试");
+    }
+  };
+
   return (
     <div className="relative min-h-screen overflow-hidden flex flex-col items-center justify-center p-4 bg-festive-red">
       <div className="absolute inset-0 cny-pattern pointer-events-none opacity-20" />
       
+      {/* Hidden Poster for Generation */}
+      {currentWish && (
+        <div className="absolute -left-[9999px] top-0">
+          <div 
+            ref={posterRef}
+            className="w-[600px] h-[900px] bg-festive-red p-12 flex flex-col items-center justify-between text-center relative overflow-hidden"
+          >
+            <div className="absolute inset-0 cny-pattern opacity-10" />
+            <div className="border-8 border-festive-gold w-full h-full flex flex-col items-center justify-between py-16 relative">
+              <div className="space-y-4">
+                <div className="text-3xl font-bold text-festive-gold tracking-[0.5em]">2026 丙午马年</div>
+                <div className="text-xl text-festive-gold/80 tracking-widest">恭贺新禧</div>
+              </div>
+              
+              <div className="space-y-8">
+                <div className="text-[120px] font-black gold-text leading-tight">{currentWish.zh}</div>
+                <div className="text-3xl font-bold text-white tracking-widest">{currentWish.en}</div>
+              </div>
+
+              <div className="space-y-6">
+                <div className="text-2xl text-festive-gold max-w-md mx-auto leading-relaxed">{currentWish.desc}</div>
+                <div className="text-lg text-festive-gold/60">扫码领取马年好运 @ hutusi.com/2026</div>
+              </div>
+
+              {/* Decorative elements in poster */}
+              <div className="absolute top-4 left-4 w-8 h-8 border-t-4 border-l-4 border-festive-gold" />
+              <div className="absolute top-4 right-4 w-8 h-8 border-t-4 border-r-4 border-festive-gold" />
+              <div className="absolute bottom-4 left-4 w-8 h-8 border-b-4 border-l-4 border-festive-gold" />
+              <div className="absolute bottom-4 right-4 w-8 h-8 border-b-4 border-r-4 border-festive-gold" />
+            </div>
+          </div>
+        </div>
+      )}
+
       <Lantern side="left" delay={0} />
       <Lantern side="right" delay={1} />
 
@@ -144,6 +194,12 @@ export default function Home() {
                     className="flex items-center justify-center gap-3 px-10 py-4 bg-festive-gold text-festive-dark-red text-xl font-black rounded-full hover:bg-white hover:scale-105 transition-all shadow-xl"
                   >
                     分享好运 / Share Luck
+                  </button>
+                  <button 
+                    onClick={savePoster}
+                    className="flex items-center justify-center gap-3 px-10 py-4 bg-white text-festive-dark-red text-xl font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-xl"
+                  >
+                    <Download size={24} /> 保存海报 / Poster
                   </button>
                   <button 
                     onClick={handleOpenEnvelope}
