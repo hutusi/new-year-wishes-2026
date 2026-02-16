@@ -40,8 +40,9 @@ body {
 .red-envelope {
   box-shadow: 0 10px 20px rgba(0,0,0,0.2);
   transition: transform 0.3s ease;
+  will-change: transform;
 }
 
-.red-envelope:hover {
-  transform: translateY(-5px) scale(1.02);
+.animate-float {
+  will-change: transform;
 }

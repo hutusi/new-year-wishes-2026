@@ -2,8 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Gift, Heart, Star, Send, Download, Image as ImageIcon } from "lucide-react";
-import { toPng } from "html-to-image";
+import { Sparkles, Gift, Heart, Star, Send, Download, Image as ImageIcon, Loader2 } from "lucide-react";
 
 const WISHES = [
   { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "祝您身体健康，精力充沛！" },
@@ -59,6 +58,7 @@ const Lantern = ({ delay = 0, side = "left" }) => (
 export default function Home() {
   const [currentWish, setCurrentWish] = useState<typeof WISHES[0] | null>(null);
   const [isOpening, setIsOpening] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const posterRef = useRef<HTMLDivElement>(null);
 
   const handleOpenEnvelope = () => {
@@ -72,8 +72,13 @@ export default function Home() {
 
   const savePoster = async () => {
     if (posterRef.current === null) return;
+    setIsGenerating(true);
     try {
-      const dataUrl = await toPng(posterRef.current, { cacheBust: true });
+      const { toPng } = await import("html-to-image");
+      const dataUrl = await toPng(posterRef.current, { 
+        cacheBust: true,
+        pixelRatio: 2, // Ensure high quality
+      });
       const link = document.createElement('a');
       link.download = `马年祝福-${currentWish?.zh}.png`;
       link.href = dataUrl;
@@ -81,6 +86,8 @@ export default function Home() {
     } catch (err) {
       console.error('Failed to generate poster', err);
       alert("生成海报失败，请稍后再试");
+    } finally {
+      setIsGenerating(false);
     }
   };
 
@@ -213,9 +220,15 @@ export default function Home() {
                   </button>
                   <button 
                     onClick={savePoster}
-                    className="flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-festive-dark-red text-sm font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-lg"
+                    disabled={isGenerating}
+                    className="flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-festive-dark-red text-sm font-black rounded-full hover:bg-festive-gold hover:scale-105 transition-all shadow-lg disabled:opacity-70"
                   >
-                    <Download size={18} /> 保存海报 / Poster
+                    {isGenerating ? (
+                      <Loader2 size={18} className="animate-spin" />
+                    ) : (
+                      <Download size={18} />
+                    )}
+                    {isGenerating ? "生成中..." : "保存海报 / Poster"}
                   </button>
                   <button 
                     onClick={handleOpenEnvelope}
