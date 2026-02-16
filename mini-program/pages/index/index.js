@@ -11,6 +11,18 @@ const WISHES = [
   { zh: "快马加鞭", en: "Go with Greater Speed", desc: "祝您进步神速，一日千里！" },
   { zh: "金马贺岁", en: "Golden Horse Greeting", desc: "祝您马年大吉，财源滚滚！" },
   { zh: "马运亨通", en: "Prosperous Horse Luck", desc: "祝您时来运转，马年亨通！" },
+  { zh: "马年大吉", en: "Auspicious Horse Year", desc: "祝您马年吉祥，福气安康！" },
+  { zh: "马上有福", en: "Immediate Blessings", desc: "祝您福星高照，马上有福！" },
+  { zh: "马上发财", en: "Immediate Wealth", desc: "祝您财源广进，金玉满堂！" },
+  { zh: "龙腾马跃", en: "Dragon Soars Horse Leaps", desc: "祝您生龙活虎，龙腾马跃！" },
+  { zh: "马年鸿运", en: "Great Luck in Horse Year", desc: "祝您鸿运当头，喜事连连！" },
+  { zh: "马到平安", en: "Safety and Success", desc: "祝您出入平安，马到成功！" },
+  { zh: "马上成名", en: "Immediate Fame", desc: "祝您功成名就，大展宏图！" },
+  { zh: "马中之龙", en: "Leading Horse", desc: "祝您脱颖而出，马中之龙！" },
+  { zh: "老马识途", en: "Wise as an Old Horse", desc: "祝您睿智聪颖，识途通达！" },
+  { zh: "马力十足", en: "Full of Horse Power", desc: "祝您元气满满，冲劲十足！" },
+  { zh: "马祥如意", en: "Auspicious Horse Luck", desc: "祝您吉祥如意，马祥如意！" },
+  { zh: "策马驰骋", en: "Ride with Speed", desc: "祝您人生如画，纵马驰骋！" },
 ];
 
 Page({
