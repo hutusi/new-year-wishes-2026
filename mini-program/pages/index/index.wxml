@@ -1,10 +1,13 @@
 <view class="container">
   <view class="cny-pattern"></view>
   
-  <!-- Ambient Falling Elements -->
-  <view class="falling-elements">
-    <view wx:for="{{15}}" wx:key="index" class="element" style="left: {{index * 7}}%; animation-delay: {{index * 0.5}}s; animation-duration: {{10 + index % 5}}s;">
-      {{index % 2 == 0 ? '🏮' : '🧧'}}
+  <!-- Ambient Falling/Rising Elements -->
+  <view class="ambient-elements">
+    <view wx:for="{{8}}" wx:key="index" class="envelope-item" style="left: {{index * 12 + 5}}%; animation-delay: {{index * 1.2}}s; animation-duration: {{12 + index % 5}}s;">
+      🧧
+    </view>
+    <view wx:for="{{6}}" wx:key="index" class="lantern-item" style="left: {{index * 15 + 10}}%; animation-delay: {{index * 2}}s; animation-duration: {{18 + index % 5}}s;">
+      🏮
     </view>
   </view>
 

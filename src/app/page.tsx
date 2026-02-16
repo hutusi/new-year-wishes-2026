@@ -32,26 +32,26 @@ const WISHES = [
   { zh: "策马驰骋", en: "Ride with Speed", desc: "祝您人生如画，纵马驰骋！" },
 ];
 
-const Lantern = ({ delay = 0, side = "left" }) => (
+const Lantern = ({ delay = 0, x = "10%" }) => (
   <motion.div 
-    className={`absolute top-0 ${side === "left" ? "left-10" : "right-10"} hidden lg:flex flex-col items-center`}
-    animate={{ y: [0, -15, 0] }}
-    transition={{ duration: 4, repeat: Infinity, delay }}
+    className="absolute top-0 flex flex-col items-center z-0 pointer-events-none"
+    style={{ left: x }}
+    animate={{ 
+      rotate: [ -5, 5, -5 ],
+    }}
+    transition={{ 
+      rotate: { duration: 4, repeat: Infinity, ease: "easeInOut", delay }
+    }}
   >
-    <div className="w-1 h-12 bg-festive-gold" />
-    <div className="relative w-16 h-20 bg-festive-dark-red rounded-2xl border-2 border-festive-gold shadow-lg overflow-hidden">
-      <div className="absolute inset-0 flex flex-col justify-between py-2">
-        <div className="h-1 bg-festive-gold opacity-50" />
-        <div className="h-1 bg-festive-gold opacity-50" />
-        <div className="h-1 bg-festive-gold opacity-50" />
+    <div className="w-1 h-24 bg-festive-gold/60" />
+    <div className="relative w-20 h-24 bg-festive-dark-red rounded-3xl border-2 border-festive-gold shadow-[0_0_20px_rgba(255,215,0,0.3)] flex items-center justify-center">
+      <div className="font-bold text-festive-gold text-2xl">福</div>
+      {/* Lantern Tassels */}
+      <div className="absolute -bottom-8 flex gap-1.5">
+        <div className="w-1 h-10 bg-festive-gold/80 rounded-full" />
+        <div className="w-1 h-12 bg-festive-gold rounded-full" />
+        <div className="w-1 h-10 bg-festive-gold/80 rounded-full" />
       </div>
-      <div className="absolute inset-0 flex items-center justify-center font-bold text-festive-gold text-xl">福</div>
-    </div>
-    <div className="w-12 h-2 bg-festive-gold rounded-full -mt-1" />
-    <div className="flex gap-1 mt-1">
-      <div className="w-1 h-8 bg-festive-gold rounded-full opacity-80" />
-      <div className="w-1 h-10 bg-festive-gold rounded-full" />
-      <div className="w-1 h-8 bg-festive-gold rounded-full opacity-80" />
     </div>
   </motion.div>
 );
@@ -59,28 +59,34 @@ const Lantern = ({ delay = 0, side = "left" }) => (
 const BackgroundEffects = () => {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {[...Array(20)].map((_, i) => (
+      {/* Hanging Lanterns */}
+      <Lantern x="8%" delay={0} />
+      <Lantern x="28%" delay={1} />
+      <Lantern x="72%" delay={2} />
+      <Lantern x="92%" delay={0.5} />
+      
+      {/* Falling Red Envelopes */}
+      {[...Array(15)].map((_, i) => (
         <motion.div
-          key={i}
-          className="absolute text-festive-gold/20"
+          key={`env-${i}`}
+          className="absolute text-4xl md:text-5xl opacity-40 filter drop-shadow-md"
           initial={{ 
-            top: -20, 
+            top: -100, 
             left: `${Math.random() * 100}%`,
-            scale: Math.random() * 0.5 + 0.5,
             rotate: Math.random() * 360
           }}
           animate={{ 
-            top: "110%",
-            rotate: 360
+            top: "110vh",
+            rotate: 720,
+            x: [0, 30, -30, 0]
           }}
           transition={{ 
-            duration: Math.random() * 10 + 10, 
-            repeat: Infinity, 
-            ease: "linear",
-            delay: Math.random() * 10
+            top: { duration: 10 + Math.random() * 8, repeat: Infinity, ease: "linear", delay: Math.random() * 10 },
+            rotate: { duration: 10 + Math.random() * 8, repeat: Infinity, ease: "linear", delay: Math.random() * 10 },
+            x: { duration: 3 + Math.random() * 2, repeat: Infinity, ease: "easeInOut" }
           }}
         >
-          {i % 2 === 0 ? "🏮" : "🧧"}
+          🧧
         </motion.div>
       ))}
     </div>
@@ -94,9 +100,8 @@ export default function Home() {
   const posterRef = useRef<HTMLDivElement>(null);
 
   const triggerFireworks = () => {
-    const duration = 3 * 1000;
+    const duration = 6 * 1000;
     const animationEnd = Date.now() + duration;
-    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
 
     const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
 
@@ -107,10 +112,45 @@ export default function Home() {
         return clearInterval(interval);
       }
 
-      const particleCount = 50 * (timeLeft / duration);
-      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
-      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
-    }, 250);
+      // Beautiful varied firework bursts
+      const particleCount = 120 * (timeLeft / duration);
+      
+      // Side bursts
+      confetti({ 
+        particleCount, 
+        spread: 70,
+        origin: { x: 0, y: 0.8 },
+        colors: ['#FFD700', '#D70000', '#FF4500'],
+        startVelocity: 60,
+        gravity: 0.8,
+        scalar: 1.2,
+        ticks: 200
+      });
+      confetti({ 
+        particleCount, 
+        spread: 70,
+        origin: { x: 1, y: 0.8 },
+        colors: ['#FFD700', '#D70000', '#FF8C00'],
+        startVelocity: 60,
+        gravity: 0.8,
+        scalar: 1.2,
+        ticks: 200
+      });
+
+      // Center gold sparkle
+      if (Math.random() > 0.5) {
+        confetti({
+          particleCount: 80,
+          spread: 100,
+          origin: { x: randomInRange(0.3, 0.7), y: randomInRange(0.3, 0.6) },
+          colors: ['#FFD700', '#FFFFFF', '#FFFC00'],
+          startVelocity: 30,
+          gravity: 0.5,
+          scalar: 0.8,
+          shapes: ['circle']
+        });
+      }
+    }, 400);
   };
 
   const handleOpenEnvelope = () => {
@@ -150,47 +190,6 @@ export default function Home() {
       <BackgroundEffects />
       
       {/* Hidden Poster for Generation */}
-      {currentWish && (
-        <div className="absolute -left-[9999px] top-0">
-          <div 
-            ref={posterRef}
-            className="w-[600px] h-[900px] bg-festive-red p-12 flex flex-col items-center justify-between text-center relative overflow-hidden"
-          >
-            <div className="absolute inset-0 cny-pattern opacity-10" />
-            <div className="border-8 border-festive-gold w-full h-full flex flex-col items-center justify-between py-12 relative">
-              <div className="space-y-2 w-full px-4">
-                <div className="text-xl font-bold text-festive-gold tracking-[0.1em] whitespace-nowrap overflow-hidden">2026 丙午马年 · 恭贺新禧</div>
-                <div className="text-sm text-festive-gold/80 tracking-widest uppercase whitespace-nowrap">Happy Chinese New Year</div>
-              </div>
-              
-              <div className="space-y-6 w-full">
-                <div className={`font-black gold-text leading-tight ${currentWish.zh.length > 4 ? 'text-[60px]' : currentWish.zh.length > 3 ? 'text-[70px]' : 'text-[90px]'}`}>
-                  {currentWish.zh}
-                </div>
-                <div className="text-lg font-bold text-white tracking-widest px-4 leading-relaxed uppercase">
-                  {currentWish.en}
-                </div>
-              </div>
-
-              <div className="space-y-4 px-4 w-full">
-                <div className="text-lg text-festive-gold w-full whitespace-nowrap overflow-hidden text-ellipsis px-2">
-                  {currentWish.desc}
-                </div>
-                <div className="text-sm text-festive-gold/60 mt-8 font-medium">访问 hutusi.com/2026 获取好运</div>
-              </div>
-
-              {/* Decorative elements in poster */}
-              <div className="absolute top-4 left-4 w-8 h-8 border-t-4 border-l-4 border-festive-gold" />
-              <div className="absolute top-4 right-4 w-8 h-8 border-t-4 border-r-4 border-festive-gold" />
-              <div className="absolute bottom-4 left-4 w-8 h-8 border-b-4 border-l-4 border-festive-gold" />
-              <div className="absolute bottom-4 right-4 w-8 h-8 border-b-4 border-r-4 border-festive-gold" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      <Lantern side="left" delay={0} />
-      <Lantern side="right" delay={1} />
 
       <main className="z-10 text-center space-y-8 max-w-4xl w-full">
         <motion.div

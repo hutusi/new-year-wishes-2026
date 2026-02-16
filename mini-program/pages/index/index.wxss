@@ -1,5 +1,5 @@
-/* Falling Elements */
-.falling-elements {
+/* Ambient Elements */
+.ambient-elements {
   position: absolute;
   top: 0;
   left: 0;
@@ -9,17 +9,32 @@
   z-index: 1;
 }
 
-.element {
+.envelope-item {
   position: absolute;
-  top: -60rpx;
-  font-size: 40rpx;
-  opacity: 0.2;
+  top: -100rpx;
+  font-size: 70rpx;
+  opacity: 0.4;
   animation: fall linear infinite;
+}
+
+.lantern-item {
+  position: absolute;
+  top: 0;
+  font-size: 80rpx;
+  opacity: 0.5;
+  animation: sway ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes sway {
+  0% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+  100% { transform: rotate(-8deg); }
 }
 
 @keyframes fall {
   0% { transform: translateY(0) rotate(0); }
-  100% { transform: translateY(120vh) rotate(360deg); }
+  100% { transform: translateY(125vh) rotate(360deg); }
 }
 
 .header {
