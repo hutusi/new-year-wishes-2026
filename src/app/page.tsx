@@ -126,10 +126,11 @@ export default function Home() {
                         navigator.share({
                           title: '马年大吉',
                           text: `我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！`,
-                          url: window.location.href,
+                          url: window.location.origin + '/2026',
                         });
                       } else {
-                        navigator.clipboard.writeText(`我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！ ${window.location.href}`);
+                        const shareUrl = window.location.origin + '/2026';
+                        navigator.clipboard.writeText(`我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！ ${shareUrl}`);
                         alert("分享信息已复制！");
                       }
                     }}
