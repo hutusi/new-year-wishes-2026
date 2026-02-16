@@ -34,8 +34,8 @@
     <text class="wish-desc">{{currentWish.desc}}</text>
     
     <view class="btn-group">
-      <button class="btn btn-primary" bindtap="handleOpenEnvelope">换一个</button>
-      <button class="btn btn-secondary" open-type="share">分享好运</button>
+      <button class="btn btn-primary" open-type="share">分享好运</button>
+      <button class="btn btn-secondary" bindtap="handleOpenEnvelope">换一个</button>
     </view>
     
     <text class="close-btn" bindtap="handleClose">返回</text>

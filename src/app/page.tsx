@@ -121,12 +121,6 @@ export default function Home() {
                 </div>
                 <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
                   <button 
-                    onClick={handleOpenEnvelope}
-                    className="flex items-center justify-center gap-2 px-6 py-2 bg-festive-gold text-festive-dark-red font-bold rounded-full hover:bg-white transition-colors"
-                  >
-                    <Send size={18} /> Another Wish
-                  </button>
-                  <button 
                     onClick={() => {
                       if (navigator.share) {
                         navigator.share({
@@ -139,9 +133,15 @@ export default function Home() {
                         alert("分享信息已复制！");
                       }
                     }}
-                    className="flex items-center justify-center gap-2 px-6 py-2 bg-white text-festive-dark-red font-bold rounded-full hover:bg-festive-gold transition-all"
+                    className="flex items-center justify-center gap-2 px-6 py-2 bg-festive-gold text-festive-dark-red font-bold rounded-full hover:bg-white transition-all"
                   >
                     Share Luck
+                  </button>
+                  <button 
+                    onClick={handleOpenEnvelope}
+                    className="flex items-center justify-center gap-2 px-6 py-2 border-2 border-festive-gold text-festive-gold font-bold rounded-full hover:bg-festive-gold/10 transition-colors"
+                  >
+                    <Send size={18} /> Another Wish
                   </button>
                   <button 
                     onClick={() => {
