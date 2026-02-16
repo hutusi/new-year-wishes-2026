@@ -1,10 +1,16 @@
 const WISHES = [
-  { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "Wishing you vigorous health and high spirits!" },
-  { zh: "马到成功", en: "Success Upon Arrival", desc: "May you achieve instant success in all your endeavors!" },
-  { zh: "一马当先", en: "Always at the Forefront", desc: "May you be a leader and pioneer in your field!" },
-  { zh: "骏马奔腾", en: "Galloping Steed", desc: "May your career and life advance at a rapid pace!" },
-  { zh: "万事如意", en: "Everything Goes Your Way", desc: "May all your dreams and wishes come true!" },
-  { zh: "福星高照", en: "Lucky Star Shines Bright", desc: "May good fortune always smile upon you!" },
+  { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "祝您身体健康，精力充沛！" },
+  { zh: "马到成功", en: "Success Upon Arrival", desc: "祝您旗开得胜，万事顺遂！" },
+  { zh: "一马当先", en: "Always at the Forefront", desc: "祝您敢为人先，勇攀高峰！" },
+  { zh: "骏马奔腾", en: "Galloping Steed", desc: "祝您事业生活快步向前！" },
+  { zh: "万事如意", en: "Everything Goes Your Way", desc: "祝您心想事成，美梦成真！" },
+  { zh: "福星高照", en: "Lucky Star Shines Bright", desc: "祝您好运常在，福气满盈！" },
+  { zh: "马到功成", en: "Immediate Success", desc: "祝您马年事业有成，功勋卓越！" },
+  { zh: "天马行空", en: "Unconstrained Talent", desc: "祝您灵感迸发，创意无限！" },
+  { zh: "跃马扬鞭", en: "Spur the Horse", desc: "祝您在新的一年里奋发图强！" },
+  { zh: "快马加鞭", en: "Go with Greater Speed", desc: "祝您进步神速，一日千里！" },
+  { zh: "金马贺岁", en: "Golden Horse Greeting", desc: "祝您马年大吉，财源滚滚！" },
+  { zh: "马运亨通", en: "Prosperous Horse Luck", desc: "祝您时来运转，马年亨通！" },
 ];
 
 Page({
