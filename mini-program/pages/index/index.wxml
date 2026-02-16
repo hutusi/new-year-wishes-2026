@@ -55,6 +55,6 @@
   <canvas type="2d" id="posterCanvas" style="width: 300px; height: 450px; position: fixed; left: -9999px;"></canvas>
 
   <view class="footer" wx:if="{{!currentWish}}">
-    <text>© 2026 丙午马年 · 岁序更新</text>
+    <text>© 2026 丙午马年 · 岁序更新 · 福满乾坤</text>
   </view>
 </view>

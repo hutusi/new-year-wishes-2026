@@ -1,3 +1,34 @@
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.subtitle {
+  font-size: 32rpx;
+  font-weight: bold;
+  letter-spacing: 20rpx;
+  color: #FFD700;
+  opacity: 0.9;
+}
+
+.title {
+  font-size: 100rpx;
+  font-weight: 900;
+  color: #FFD700;
+  text-shadow: 0 8rpx 20rpx rgba(0,0,0,0.5);
+  margin: 20rpx 0;
+  letter-spacing: 10rpx;
+}
+
+.english-title {
+  font-size: 24rpx;
+  letter-spacing: 4rpx;
+  opacity: 0.7;
+}
+
 /* Falling Envelopes */
 .falling-container {
   position: absolute;
@@ -22,19 +53,7 @@
   100% { transform: translateY(110vh) rotate(360deg); }
 }
 
-/* Side Lanterns */
-.lantern {
-  position: absolute;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: sway 4s ease-in-out infinite;
-  transform-origin: top center;
-  z-index: 5;
-}
-
-/* Side Lanterns */
+/* Side Lanterns - Subtle and Classical */
 .lantern {
   position: absolute;
   top: 0;
@@ -46,8 +65,8 @@
   opacity: 0.2;
 }
 
-.lantern.left { left: 60rpx; }
-.lantern.right { right: 60rpx; animation-delay: 1s; }
+.lantern.left { left: 40rpx; }
+.lantern.right { right: 40rpx; animation-delay: 1s; }
 
 .lantern-hanging-line {
   width: 2rpx;
@@ -99,109 +118,6 @@
   100% { transform: translateY(0); }
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 40rpx;
-  display: flex;
-  flex-direction: column;
-}
-
-.subtitle {
-  font-size: 32rpx;
-  font-weight: bold;
-  letter-spacing: 20rpx;
-  color: #FFD700;
-  opacity: 0.9;
-}
-
-.title {
-  font-size: 100rpx;
-  font-weight: 900;
-  color: #FFD700;
-  text-shadow: 0 8rpx 20rpx rgba(0,0,0,0.5);
-  margin: 20rpx 0;
-  letter-spacing: 10rpx;
-}
-
-.english-title {
-  font-size: 24rpx;
-  letter-spacing: 4rpx;
-  opacity: 0.7;
-}
-
-/* Elegant Lanterns */
-.lantern {
-  position: absolute;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: float 4s ease-in-out infinite;
-  z-index: 5;
-}
-
-.lantern.left { left: 40rpx; }
-.lantern.right { right: 40rpx; animation-delay: 1s; }
-
-.lantern-line {
-  width: 4rpx;
-  height: 80rpx;
-  background-color: #FFD700;
-}
-
-.lantern-body {
-  width: 80rpx;
-  height: 100rpx;
-  background-color: #8B0000;
-  border: 4rpx solid #FFD700;
-  border-radius: 20rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFD700;
-  font-weight: bold;
-  font-size: 40rpx;
-  box-shadow: 0 10rpx 20rpx rgba(0,0,0,0.3);
-}
-
-.lantern-bottom {
-  width: 60rpx;
-  height: 6rpx;
-  background-color: #FFD700;
-  border-radius: 10rpx;
-  margin-top: -4rpx;
-}
-
-.lantern-tassel {
-  width: 4rpx;
-  height: 40rpx;
-  background-color: #FFD700;
-  box-shadow: 8rpx 0 0 #FFD700, -8rpx 0 0 #FFD700;
-  margin-top: 4rpx;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20rpx); }
-}
-
-.horse-container {
-  margin: 40rpx 0;
-  transition: all 0.5s ease;
-}
-
-.horse-container.mini {
-  transform: scale(0.6);
-  margin: 0;
-}
-
-.horse-char {
-  font-size: 300rpx;
-  font-weight: bold;
-  color: #FFD700;
-  text-shadow: 0 10rpx 30rpx rgba(0,0,0,0.5);
-}
-
 .red-envelope {
   background-color: #8B0000;
   width: 500rpx;
@@ -215,6 +131,7 @@
   box-shadow: 0 30rpx 60rpx rgba(0,0,0,0.5);
   position: relative;
   overflow: hidden;
+  z-index: 10;
 }
 
 .red-envelope::after {
@@ -279,6 +196,7 @@
   text-align: center;
   backdrop-filter: blur(20rpx);
   box-shadow: 0 40rpx 80rpx rgba(0,0,0,0.6);
+  z-index: 10;
 }
 
 .wish-zh {
@@ -310,7 +228,7 @@
 .btn-group {
   display: flex;
   flex-direction: column;
-  gap: 30rpx;
+  gap: 20rpx;
   width: 100%;
   align-items: center;
 }
@@ -322,10 +240,12 @@
   line-height: 70rpx;
   border-radius: 35rpx;
   font-weight: bold;
+  margin: 0;
+  padding: 0;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #FFD700, #B8860B);
+  background: #FFD700;
   color: #8B0000;
   box-shadow: 0 6rpx 15rpx rgba(255,215,0,0.3);
 }
@@ -334,29 +254,12 @@
   background-color: transparent;
   color: #FFD700;
   border: 2rpx solid #FFD700;
-  box-shadow: none;
 }
 
 .btn-secondary {
   background-color: transparent;
   color: #FFD700;
   border: 2rpx solid rgba(255, 215, 0, 0.5);
-}
-  background-color: #ffffff;
-  color: #8B0000;
-  box-shadow: 0 6rpx 15rpx rgba(255,255,255,0.2);
-}
-
-.btn-secondary {
-  background-color: transparent;
-  color: #FFD700;
-  border: 2rpx solid #FFD700;
-}
-
-.close-btn {
-  margin-top: 30rpx;
-  font-size: 24rpx;
-  opacity: 0.5;
 }
 
 .footer {

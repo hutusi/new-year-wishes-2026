@@ -29,8 +29,7 @@ Page({
   data: {
     currentWish: null,
     isOpening: false,
-    fallingEnvelopes: [],
-    landedEnvelopes: []
+    fallingEnvelopes: []
   },
 
   onLoad() {
@@ -52,7 +51,7 @@ Page({
       };
       
       this.setData({
-        fallingEnvelopes: [...this.data.fallingEnvelopes.slice(-15), newEnv]
+        fallingEnvelopes: [...this.data.fallingEnvelopes.slice(-10), newEnv]
       });
     };
 
@@ -101,7 +100,7 @@ Page({
           ctx.lineWidth = 4;
           ctx.strokeRect(10, 10, 280, 430);
 
-          // Draw Header
+          // Draw Header - Single line as requested
           ctx.fillStyle = '#FFD700';
           ctx.font = 'bold 12px sans-serif';
           ctx.textAlign = 'center';
@@ -119,7 +118,7 @@ Page({
           ctx.fillText(this.data.currentWish.zh, 150, 180);
 
           ctx.font = 'bold 14px sans-serif';
-          ctx.fillStyle = '#FFFFFF';
+          ctx.fillStyle = '#FFD700'; // Gold as requested
           const enWish = this.data.currentWish.en;
           ctx.fillText(enWish.toUpperCase(), 150, 220);
 
@@ -159,20 +158,6 @@ Page({
       wx.hideLoading();
       console.error(err);
     }
-  },
-
-  copyWish() {
-    const wish = this.data.currentWish;
-    const text = `${wish.zh} - ${wish.en}: ${wish.desc}`;
-    wx.setClipboardData({
-      data: text,
-      success() {
-        wx.showToast({
-          title: '已复制祝福',
-          icon: 'success'
-        });
-      }
-    });
   },
 
   onShareAppMessage() {
