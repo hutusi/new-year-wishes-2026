@@ -53,10 +53,13 @@ Page({
   },
 
   onShareAppMessage() {
+    const wish = this.data.currentWish;
+    const title = wish 
+      ? `马年大吉！我抽到了：${wish.zh}` 
+      : '2026马年贺新春 - 领取您的专属祝福';
     return {
-      title: '2026马年贺新春 - 领取您的专属祝福',
+      title: title,
       path: '/pages/index/index',
-      imageUrl: '/assets/share-cover.png' // You can add this later
     };
   }
 });

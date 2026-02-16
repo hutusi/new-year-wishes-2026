@@ -35,7 +35,7 @@
     
     <view class="btn-group">
       <button class="btn btn-primary" bindtap="handleOpenEnvelope">换一个</button>
-      <button class="btn btn-secondary" bindtap="copyWish">复制祝福</button>
+      <button class="btn btn-secondary" open-type="share">分享好运</button>
     </view>
     
     <text class="close-btn" bindtap="handleClose">返回</text>

@@ -128,6 +128,23 @@ export default function Home() {
                   </button>
                   <button 
                     onClick={() => {
+                      if (navigator.share) {
+                        navigator.share({
+                          title: '马年大吉',
+                          text: `我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！`,
+                          url: window.location.href,
+                        });
+                      } else {
+                        navigator.clipboard.writeText(`我在马年抽到了：${currentWish.zh}！快来领取你的新年祝福吧！ ${window.location.href}`);
+                        alert("分享信息已复制！");
+                      }
+                    }}
+                    className="flex items-center justify-center gap-2 px-6 py-2 bg-white text-festive-dark-red font-bold rounded-full hover:bg-festive-gold transition-all"
+                  >
+                    Share Luck
+                  </button>
+                  <button 
+                    onClick={() => {
                       navigator.clipboard.writeText(`${currentWish.zh} - ${currentWish.en}: ${currentWish.desc}`);
                       alert("Wish copied to clipboard!");
                     }}
