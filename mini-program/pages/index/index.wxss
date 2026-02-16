@@ -19,25 +19,7 @@
 
 @keyframes fall-to-floor {
   0% { transform: translateY(0) rotate(0); }
-  100% { transform: translateY(100vh) rotate(360deg); }
-}
-
-/* Piled Envelopes */
-.piled-container {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100rpx;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.landed-env {
-  position: absolute;
-  bottom: -10rpx;
-  font-size: 60rpx;
-  opacity: 0.2;
+  100% { transform: translateY(110vh) rotate(360deg); }
 }
 
 /* Side Lanterns */
@@ -311,9 +293,10 @@
 .wish-en {
   font-size: 36rpx;
   font-weight: bold;
-  color: #fff;
+  color: #FFD700;
   margin-bottom: 30rpx;
   letter-spacing: 4rpx;
+  opacity: 0.9;
 }
 
 .wish-desc {
@@ -348,6 +331,17 @@
 }
 
 .btn-highlight {
+  background-color: transparent;
+  color: #FFD700;
+  border: 2rpx solid #FFD700;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #FFD700;
+  border: 2rpx solid rgba(255, 215, 0, 0.5);
+}
   background-color: #ffffff;
   color: #8B0000;
   box-shadow: 0 6rpx 15rpx rgba(255,255,255,0.2);

@@ -8,13 +8,6 @@
     </view>
   </view>
 
-  <!-- Piled Envelopes -->
-  <view class="piled-container">
-    <view wx:for="{{landedEnvelopes}}" wx:key="id" class="landed-env" style="left: {{item.left}}; transform: rotate({{item.rotate}}deg);">
-      🧧
-    </view>
-  </view>
-
   <!-- Side Lanterns -->
   <view class="lantern left">
     <view class="lantern-hanging-line"></view>

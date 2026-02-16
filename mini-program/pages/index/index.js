@@ -48,23 +48,12 @@ Page({
       const newEnv = {
         id: id++,
         left: Math.random() * 90 + '%',
-        duration: Math.random() * 3 + 5
+        duration: Math.random() * 3 + 7
       };
       
       this.setData({
-        fallingEnvelopes: [...this.data.fallingEnvelopes.slice(-10), newEnv]
+        fallingEnvelopes: [...this.data.fallingEnvelopes.slice(-15), newEnv]
       });
-
-      setTimeout(() => {
-        const landed = {
-          id: newEnv.id,
-          left: newEnv.left,
-          rotate: Math.random() * 90 - 45
-        };
-        this.setData({
-          landedEnvelopes: [...this.data.landedEnvelopes.slice(-20), landed]
-        });
-      }, newEnv.duration * 1000);
     };
 
     setInterval(createEnv, 2000);
