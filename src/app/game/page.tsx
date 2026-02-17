@@ -30,6 +30,7 @@ type Monster = {
   maxHealth: number;
   speed: number;
   isAttacking: boolean;
+  isBoss?: boolean;
 };
 
 const BUILDING_TYPES = {
@@ -129,15 +130,31 @@ export default function NianMazePro() {
 
   const spawnWave = () => {
     const newMonsters: Monster[] = [];
+    const isBossWave = wave % 3 === 0;
     const count = 5 + (wave * 2);
+
+    if (isBossWave) {
+      // Add Boss
+      newMonsters.push({
+        id: monsterIdRef.current++,
+        x: COLS + 2,
+        y: Math.floor(ROWS / 2),
+        health: 500 + (wave * 200),
+        maxHealth: 500 + (wave * 200),
+        speed: 0.04 + (wave * 0.002),
+        isAttacking: false,
+        isBoss: true
+      });
+    }
+
     for (let i = 0; i < count; i++) {
       newMonsters.push({
         id: monsterIdRef.current++,
-        x: COLS + i * 1.5,
+        x: COLS + (isBossWave ? 5 : 0) + i * 1.5,
         y: Math.floor(Math.random() * ROWS),
-        health: 50 + (wave * 30), // Buffed health
-        maxHealth: 50 + (wave * 30),
-        speed: 0.1 + (Math.random() * 0.05), // Faster
+        health: 50 + (wave * 40), 
+        maxHealth: 50 + (wave * 40),
+        speed: 0.1 + (Math.random() * 0.05) + (wave * 0.005),
         isAttacking: false
       });
     }
@@ -250,9 +267,12 @@ export default function NianMazePro() {
               style={{ left: `${(m.x / COLS) * 100}%`, top: `${(m.y / ROWS) * 100}%`, width: `${100/COLS}%`, height: `${100/ROWS}%` }}
               onClick={(e) => manualClick(m.id, e as any)}
             >
-              <div className="w-full h-full flex flex-col items-center justify-center relative scale-125">
-                <div className={`text-4xl md:text-5xl transition-transform ${m.isAttacking ? 'animate-bounce' : ''}`}>👹</div>
-                <div className="w-12 h-1.5 bg-black border border-white/30 rounded-full overflow-hidden -mt-1 shadow-lg">
+              <div className={`w-full h-full flex flex-col items-center justify-center relative ${m.isBoss ? 'scale-[2.5]' : 'scale-125'}`}>
+                {m.isBoss && <div className="absolute -top-6 text-[10px] bg-red-600 px-2 rounded-full font-black text-white uppercase tracking-tighter">Boss</div>}
+                <div className={`${m.isBoss ? 'text-6xl md:text-7xl' : 'text-4xl md:text-5xl'} transition-transform ${m.isAttacking ? 'animate-bounce' : ''}`}>
+                  {m.isBoss ? '🐲' : '👹'}
+                </div>
+                <div className={`${m.isBoss ? 'w-20' : 'w-12'} h-1.5 bg-black border border-white/30 rounded-full overflow-hidden -mt-1 shadow-lg`}>
                   <div className="h-full bg-red-600" style={{ width: `${(m.health / m.maxHealth) * 100}%` }} />
                 </div>
                 {m.isAttacking && (
