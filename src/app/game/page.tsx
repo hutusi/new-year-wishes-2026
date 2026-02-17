@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Shield, Zap, Home as HomeIcon, RotateCcw, Play, Bomb, Flame, Wind, Coins, Wall as WallIcon } from "lucide-react";
+import { Shield, Zap, Home as HomeIcon, RotateCcw, Play, Bomb, Flame, Wind, Coins, Wall as WallIcon, Crosshair, Sword } from "lucide-react";
 import confetti from "canvas-confetti";
 import Link from "next/link";
 
@@ -14,7 +14,7 @@ const INITIAL_LUCK = 200;
 
 type Entity = {
   id: number;
-  type: 'firecracker' | 'drum' | 'lantern' | 'wall';
+  type: 'firecracker' | 'drum' | 'wall' | 'archer' | 'cannon' | 'catapult';
   x: number;
   y: number;
   health?: number;
@@ -22,21 +22,14 @@ type Entity = {
   lastShot?: number;
 };
 
-type Monster = {
-  id: number;
-  x: number;
-  y: number;
-  health: number;
-  maxHealth: number;
-  speed: number;
-  isAttacking: boolean;
-  isBoss?: boolean;
-};
+// ... (keep Monster type)
 
 const BUILDING_TYPES = {
   firecracker: { name: "鞭炮摊", cost: 40, range: 2.5, damage: 2, cooldown: 1000, icon: <Flame className="text-orange-500" /> },
-  drum: { name: "大鼓", cost: 80, range: 2, damage: 8, cooldown: 2500, icon: <Wind className="text-blue-400" /> },
-  lantern: { name: "明灯", cost: 50, range: 4, damage: 1, cooldown: 1200, icon: <Zap className="text-yellow-400" /> },
+  archer: { name: "弓箭手", cost: 60, range: 6, damage: 5, cooldown: 1200, icon: <Crosshair className="text-green-400" /> },
+  cannon: { name: "大炮", cost: 120, range: 3.5, damage: 25, cooldown: 3000, icon: <Bomb className="text-red-500" /> },
+  catapult: { name: "投石车", cost: 180, range: 4.5, damage: 50, cooldown: 5000, icon: <Sword className="text-stone-400" /> },
+  drum: { name: "大鼓", cost: 80, range: 2, damage: 10, cooldown: 2500, icon: <Wind className="text-blue-400" /> },
   wall: { name: "红墙", cost: 20, health: 100, maxHealth: 100, icon: <div className="w-full h-full bg-[#8B0000] border border-festive-gold rounded-sm shadow-inner" /> },
 };
 
