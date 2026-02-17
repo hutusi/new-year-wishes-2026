@@ -2,25 +2,15 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Shield, Zap, Home as HomeIcon, RotateCcw, Play, Bomb, Flame, Wind, Coins, Wall, MousePointer2 } from "lucide-react";
+import { Shield, Zap, Home as HomeIcon, RotateCcw, Play, Bomb, Flame, Wind, Coins, Wall as WallIcon } from "lucide-react";
 import confetti from "canvas-confetti";
 import Link from "next/link";
 
 // Game Constants
-const ROWS = 8;
-const COLS = 12;
+const ROWS = 10;
+const COLS = 15;
 const VILLAGE_HEALTH = 10;
-const INITIAL_LUCK = 150;
-
-type Monster = {
-  id: number;
-  x: number;
-  y: number;
-  health: number;
-  maxHealth: number;
-  speed: number;
-  targetX: number;
-};
+const INITIAL_LUCK = 200;
 
 type Entity = {
   id: number;
@@ -29,16 +19,27 @@ type Entity = {
   y: number;
   health?: number;
   maxHealth?: number;
+  lastShot?: number;
+};
+
+type Monster = {
+  id: number;
+  x: number;
+  y: number;
+  health: number;
+  maxHealth: number;
+  speed: number;
+  isAttacking: boolean;
 };
 
 const BUILDING_TYPES = {
-  firecracker: { name: "鞭炮摊", cost: 30, range: 2, damage: 1, cooldown: 800, icon: <Flame className="text-orange-500" /> },
-  drum: { name: "大鼓", cost: 60, range: 1.5, damage: 4, cooldown: 2000, icon: <Wind className="text-blue-400" /> },
-  lantern: { name: "明灯", cost: 40, range: 3, damage: 0.5, cooldown: 1000, icon: <Zap className="text-yellow-400" /> },
-  wall: { name: "红墙", cost: 15, health: 20, icon: <div className="w-full h-full bg-festive-dark-red border border-festive-gold rounded-sm" />, isWall: true },
+  firecracker: { name: "鞭炮摊", cost: 40, range: 2.5, damage: 2, cooldown: 1000, icon: <Flame className="text-orange-500" /> },
+  drum: { name: "大鼓", cost: 80, range: 2, damage: 8, cooldown: 2500, icon: <Wind className="text-blue-400" /> },
+  lantern: { name: "明灯", cost: 50, range: 4, damage: 1, cooldown: 1200, icon: <Zap className="text-yellow-400" /> },
+  wall: { name: "红墙", cost: 20, health: 100, maxHealth: 100, icon: <div className="w-full h-full bg-[#8B0000] border border-festive-gold rounded-sm shadow-inner" /> },
 };
 
-export default function NianMazeDefense() {
+export default function NianMazePro() {
   const [mounted, setMounted] = useState(false);
   const [gameStarted, setGameStarted] = useState(false);
   const [gameOver, setGameOver] = useState(false);
@@ -47,104 +48,97 @@ export default function NianMazeDefense() {
   const [wave, setWave] = useState(1);
   const [monsters, setMonsters] = useState<Monster[]>([]);
   const [buildings, setBuildings] = useState<Entity[]>([]);
-  const [selectedType, setSelectedType] = useState<keyof typeof BUILDING_TYPES>('firecracker');
+  const [selectedType, setSelectedType] = useState<keyof typeof BUILDING_TYPES>('wall');
   const [score, setScore] = useState(0);
 
-  const gameLoopRef = useRef<any>(null);
   const monsterIdRef = useRef(0);
   const buildingIdRef = useRef(0);
+  const gameLoopRef = useRef<any>(null);
 
   useEffect(() => { setMounted(true); }, []);
 
+  // Game Loop
   useEffect(() => {
     if (gameStarted && !gameOver) {
-      gameLoopRef.current = setInterval(() => updateGame(), 100);
+      gameLoopRef.current = setInterval(() => tick(), 100);
     } else {
       clearInterval(gameLoopRef.current);
     }
     return () => clearInterval(gameLoopRef.current);
-  }, [gameStarted, gameOver, monsters, buildings]);
+  }, [gameStarted, gameOver, monsters, buildings, health]);
 
-  const updateGame = () => {
-    // 1. Move & Interact Monsters
-    const newMonsters = monsters.map(m => {
-      let nextX = m.x - m.speed;
-      
-      // Check for wall collision
+  const tick = () => {
+    const currentBuildings = [...buildings];
+    const now = Date.now();
+
+    // 1. Monsters Logic
+    const nextMonsters = monsters.map(m => {
       const gridX = Math.floor(m.x);
       const gridY = Math.floor(m.y);
-      const wall = buildings.find(b => b.type === 'wall' && b.x === Math.floor(nextX) && b.y === gridY);
-
-      if (wall) {
-        // Attack the wall
+      
+      // Look for wall immediately in front (left)
+      const targetWallIndex = currentBuildings.findIndex(b => b.type === 'wall' && b.x === Math.floor(m.x - 0.2) && b.y === gridY);
+      
+      if (targetWallIndex > -1) {
+        // Attack Wall
+        const wall = currentBuildings[targetWallIndex];
+        if (wall.health !== undefined) wall.health -= 2; // Nian is strong!
+        if (wall.health && wall.health <= 0) currentBuildings.splice(targetWallIndex, 1);
         return { ...m, isAttacking: true };
       }
 
-      return { ...m, x: nextX, isAttacking: false };
+      // Move Left
+      return { ...m, x: m.x - m.speed, isAttacking: false };
     });
 
-    // 2. Resolve Combat
-    const now = Date.now();
-    const currentBuildings = [...buildings];
-    
-    // Monsters attack walls
-    newMonsters.forEach(m => {
-      if ((m as any).isAttacking) {
-        const wallIndex = currentBuildings.findIndex(b => b.type === 'wall' && b.x === Math.floor(m.x - 0.1) && b.y === Math.floor(m.y));
-        if (wallIndex > -1) {
-          const wall = currentBuildings[wallIndex];
-          if (wall.health) wall.health -= 0.5;
-          if (wall.health && wall.health <= 0) currentBuildings.splice(wallIndex, 1);
-        }
-      }
-    });
-
-    // Towers attack monsters
-    newMonsters.forEach(m => {
+    // 2. Defensive Buildings Logic
+    nextMonsters.forEach(m => {
       currentBuildings.forEach(b => {
         if (b.type === 'wall') return;
         const typeData = BUILDING_TYPES[b.type as keyof typeof BUILDING_TYPES] as any;
         const dist = Math.sqrt(Math.pow(b.x - m.x, 2) + Math.pow(b.y - m.y, 2));
         
-        // Using a persistent cooldown ref logic simplified for this block
-        if (dist <= typeData.range && Math.random() > 0.9) { 
-          m.health -= typeData.damage;
+        if (dist <= typeData.range) {
+          if (!b.lastShot || now - b.lastShot >= typeData.cooldown) {
+            m.health -= typeData.damage;
+            b.lastShot = now;
+          }
         }
       });
     });
 
-    // 3. Cleanup & State Update
-    const filteredMonsters = newMonsters.filter(m => {
+    // 3. Filtering and Win/Loss
+    const remainingMonsters = nextMonsters.filter(m => {
       if (m.x <= 0) {
         setHealth(h => h - 1);
         return false;
       }
       if (m.health <= 0) {
-        setLuck(l => l + 20);
-        setScore(s => s + 100);
+        setLuck(l => l + 30); // Increased reward
+        setScore(s => s + 200);
         return false;
       }
       return true;
     });
 
-    if (health <= 0) setGameOver(true);
-    setMonsters(filteredMonsters);
+    setMonsters(remainingMonsters);
     setBuildings(currentBuildings);
-
-    if (filteredMonsters.length === 0 && !gameOver) spawnWave();
+    if (health <= 0) setGameOver(true);
+    if (remainingMonsters.length === 0 && !gameOver && gameStarted) spawnWave();
   };
 
   const spawnWave = () => {
     const newMonsters: Monster[] = [];
-    for (let i = 0; i < wave * 2 + 3; i++) {
+    const count = 5 + (wave * 2);
+    for (let i = 0; i < count; i++) {
       newMonsters.push({
         id: monsterIdRef.current++,
-        x: COLS + i,
+        x: COLS + i * 1.5,
         y: Math.floor(Math.random() * ROWS),
-        health: 10 + wave * 5,
-        maxHealth: 10 + wave * 5,
-        speed: 0.08 + (wave * 0.01),
-        targetX: 0
+        health: 50 + (wave * 30), // Buffed health
+        maxHealth: 50 + (wave * 30),
+        speed: 0.1 + (Math.random() * 0.05), // Faster
+        isAttacking: false
       });
     }
     setMonsters(newMonsters);
@@ -160,20 +154,21 @@ export default function NianMazeDefense() {
         type: selectedType,
         x, y,
         health: typeData.health,
-        maxHealth: typeData.health
+        maxHealth: typeData.maxHealth,
+        lastShot: 0
       };
       setBuildings([...buildings, newBuilding]);
       setLuck(l => l - typeData.cost);
     }
   };
 
-  const manualClickDamage = (mId: number, e: React.MouseEvent) => {
-    setMonsters(prev => prev.map(m => m.id === mId ? { ...m, health: m.health - 5 } : m));
+  const manualClick = (mId: number, e: React.MouseEvent) => {
+    setMonsters(prev => prev.map(m => m.id === mId ? { ...m, health: m.health - 15 } : m));
     confetti({
-      particleCount: 15,
-      spread: 40,
+      particleCount: 20,
+      spread: 60,
       origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight },
-      colors: ['#FF0000', '#FFD700']
+      colors: ['#FFD700', '#FF0000']
     });
   };
 
@@ -185,130 +180,154 @@ export default function NianMazeDefense() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-[#0f0202] text-white flex flex-col font-sans select-none overflow-hidden">
-      {/* HUD */}
-      <div className="p-3 bg-festive-dark-red/90 border-b border-festive-gold/30 flex justify-between items-center z-30">
-        <div className="flex gap-4 items-center scale-90 md:scale-100">
-          <div className="flex items-center gap-1.5 text-red-500 font-bold"><HomeIcon size={18}/>{health}</div>
-          <div className="flex items-center gap-1.5 text-yellow-400 font-bold"><Coins size={18}/>{luck}</div>
-          <div className="text-festive-gold text-sm font-bold">WAVE: {wave - 1}</div>
+    <div className="min-h-screen bg-black text-white flex flex-col font-sans select-none overflow-hidden">
+      {/* Top HUD */}
+      <div className="p-4 bg-[#8B0000] border-b-2 border-festive-gold flex justify-between items-center z-30 shadow-2xl">
+        <div className="flex gap-8 items-center">
+          <div className="flex flex-col">
+            <span className="text-[10px] text-festive-gold font-bold uppercase">Village Health</span>
+            <div className="flex items-center gap-2 text-2xl font-black text-red-500">
+              <HomeIcon /> {health}
+            </div>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-[10px] text-festive-gold font-bold uppercase">Luck Coins</span>
+            <div className="flex items-center gap-2 text-2xl font-black text-yellow-400">
+              <Coins /> {luck}
+            </div>
+          </div>
+          <div className="text-xl font-black text-festive-gold px-4 py-1 border-2 border-festive-gold/30 rounded-lg">
+            WAVE {wave - 1}
+          </div>
         </div>
-        <div className="text-lg font-mono tracking-tighter">SCORE: {score}</div>
-        <Link href="/" className="px-3 py-1 border border-festive-gold/40 rounded-full text-[10px] uppercase">Quit</Link>
+        <div className="text-3xl font-mono text-white tracking-tighter">SCORE: {score}</div>
+        <Link href="/" className="px-6 py-2 bg-black/40 border border-festive-gold rounded-full text-xs font-bold hover:bg-white hover:text-black transition-all">EXIT</Link>
       </div>
 
-      <div className="flex-1 flex flex-col md:flex-row">
-        {/* Play Area */}
-        <div className="flex-1 relative bg-black overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-2 bg-festive-gold z-20 shadow-[5px_0_15px_rgba(255,215,0,0.3)]" />
-          
-          {/* The Grid */}
-          <div className="grid grid-cols-12 grid-rows-8 h-full w-full">
+      <div className="flex-1 flex flex-col md:flex-row bg-[#1a0505]">
+        {/* Battleground */}
+        <div className="flex-1 relative overflow-hidden bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')]">
+          {/* Main Grid */}
+          <div className="absolute inset-0 grid grid-cols-15 grid-rows-10">
             {[...Array(ROWS * COLS)].map((_, i) => {
               const x = i % COLS;
               const y = Math.floor(i / COLS);
               return (
                 <div 
                   key={i} 
-                  className="border border-white/5 hover:bg-white/10 transition-colors z-10"
+                  className="border border-white/5 hover:bg-festive-gold/10 transition-all cursor-crosshair z-10"
                   onClick={() => placeBuilding(x, y)}
                 />
               );
             })}
           </div>
 
-          {/* Buildings */}
+          {/* Render Buildings */}
           {buildings.map(b => (
             <div 
               key={`b-${b.id}`}
-              className="absolute flex items-center justify-center pointer-events-none"
+              className="absolute pointer-events-none z-20"
               style={{ left: `${(b.x / COLS) * 100}%`, top: `${(b.y / ROWS) * 100}%`, width: `${100/COLS}%`, height: `${100/ROWS}%` }}
             >
-              <div className={`w-[80%] h-[80%] rounded shadow-lg flex items-center justify-center ${b.type === 'wall' ? '' : 'bg-festive-dark-red border border-festive-gold'}`}>
-                {BUILDING_TYPES[b.type].icon}
+              <div className="w-full h-full p-1 flex flex-col items-center justify-center relative">
+                <div className={`w-full h-full rounded shadow-xl flex items-center justify-center ${b.type === 'wall' ? '' : 'bg-festive-dark-red border-2 border-festive-gold'}`}>
+                  {BUILDING_TYPES[b.type].icon}
+                </div>
                 {b.health !== undefined && (
-                  <div className="absolute bottom-0 left-0 w-full h-1 bg-gray-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-blue-500" style={{ width: `${(b.health / (b.maxHealth || 1)) * 100}%` }} />
+                  <div className="absolute bottom-0 w-[80%] h-1 bg-black rounded-full overflow-hidden border border-white/20">
+                    <div className="h-full bg-green-500 transition-all" style={{ width: `${(b.health / (b.maxHealth || 1)) * 100}%` }} />
                   </div>
                 )}
               </div>
             </div>
           ))}
 
-          {/* Monsters */}
+          {/* Render Monsters */}
           {monsters.map(m => (
             <motion.div
               key={`m-${m.id}`}
-              className="absolute z-20 cursor-pointer"
+              className="absolute z-30 cursor-pointer"
               style={{ left: `${(m.x / COLS) * 100}%`, top: `${(m.y / ROWS) * 100}%`, width: `${100/COLS}%`, height: `${100/ROWS}%` }}
-              onClick={(e) => manualClickDamage(m.id, e as any)}
+              onClick={(e) => manualClick(m.id, e as any)}
             >
-              <div className="w-full h-full flex flex-col items-center justify-center relative">
-                <div className="text-3xl md:text-4xl drop-shadow-xl">👹</div>
-                <div className="w-10 h-1 bg-gray-900 border border-black rounded-full overflow-hidden mt-1">
-                  <div className="h-full bg-red-600 transition-all duration-200" style={{ width: `${(m.health / m.maxHealth) * 100}%` }} />
+              <div className="w-full h-full flex flex-col items-center justify-center relative scale-125">
+                <div className={`text-4xl md:text-5xl transition-transform ${m.isAttacking ? 'animate-bounce' : ''}`}>👹</div>
+                <div className="w-12 h-1.5 bg-black border border-white/30 rounded-full overflow-hidden -mt-1 shadow-lg">
+                  <div className="h-full bg-red-600" style={{ width: `${(m.health / m.maxHealth) * 100}%` }} />
                 </div>
-                {(m as any).isAttacking && (
+                {m.isAttacking && (
                   <motion.div 
-                    animate={{ scale: [1, 1.5, 1], opacity: [1, 0] }}
-                    transition={{ repeat: Infinity, duration: 0.5 }}
-                    className="absolute text-orange-500 font-black text-xl"
-                  >⚡</motion.div>
+                    animate={{ scale: [1, 2], opacity: [1, 0] }}
+                    transition={{ repeat: Infinity, duration: 0.4 }}
+                    className="absolute text-yellow-400 font-bold"
+                  >💢</motion.div>
                 )}
               </div>
             </motion.div>
           ))}
+
+          {/* Defense Line Visual */}
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-festive-gold shadow-[0_0_20px_#FFD700] z-40" />
         </div>
 
-        {/* Sidebar */}
-        <div className="w-full md:w-56 bg-[#1a0505] p-4 border-l border-festive-gold/20 flex flex-row md:flex-col gap-3 overflow-x-auto">
-          <div className="hidden md:block text-festive-gold font-black text-center text-sm mb-2 uppercase tracking-tighter">Defense Workshop</div>
+        {/* Control Panel */}
+        <div className="w-full md:w-64 bg-[#2a0505] p-6 border-l-2 border-festive-gold shadow-2xl flex flex-col gap-4">
+          <h2 className="text-festive-gold font-black text-center text-lg mb-4 underline decoration-double">工坊选单</h2>
           
           {(Object.entries(BUILDING_TYPES) as [keyof typeof BUILDING_TYPES, any][]).map(([type, data]) => (
             <button
               key={type}
               onClick={() => setSelectedType(type)}
-              className={`min-w-[100px] md:min-w-0 p-2 rounded-xl border-2 transition-all flex flex-col md:flex-row items-center gap-2 ${
+              className={`p-4 rounded-2xl border-2 transition-all flex items-center gap-4 group ${
                 selectedType === type 
-                ? 'border-white bg-festive-gold text-festive-dark-red' 
-                : 'border-festive-gold/20 bg-black/40 hover:border-festive-gold/50'
-              } ${luck < data.cost ? 'opacity-40 grayscale' : ''}`}
+                ? 'border-white bg-festive-gold text-festive-dark-red scale-105 shadow-xl' 
+                : 'border-festive-gold/30 bg-black/40 hover:border-festive-gold'
+              } ${luck < data.cost ? 'opacity-30 grayscale' : ''}`}
             >
-              <div className="p-1.5 bg-black/20 rounded-lg">{data.icon}</div>
-              <div className="flex-1 text-center md:text-left">
-                <div className="font-bold text-[10px] md:text-xs leading-none">{data.name}</div>
-                <div className="text-[10px] flex items-center justify-center md:justify-start gap-1 mt-1 opacity-80"><Coins size={10}/> {data.cost}</div>
+              <div className="p-2 bg-black/20 rounded-xl group-hover:rotate-12 transition-transform">{data.icon}</div>
+              <div className="flex-1 text-left">
+                <div className="font-black text-sm">{data.name}</div>
+                <div className="text-xs flex items-center gap-1 font-bold"><Coins size={12}/> {data.cost}</div>
               </div>
             </button>
           ))}
 
-          {gameOver && (
-            <div className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-6 text-center">
-              <h2 className="text-6xl font-black text-red-600 mb-2">FAIL!</h2>
-              <p className="text-festive-gold text-xl mb-8">Nian has invaded the village!</p>
-              <button onClick={startGame} className="px-12 py-4 bg-festive-gold text-black font-black rounded-full text-2xl">RETRY</button>
-            </div>
-          )}
+          <div className="mt-auto p-4 bg-black/40 rounded-2xl border border-festive-gold/20">
+            <h3 className="text-festive-gold text-xs font-black mb-2 text-center uppercase">Game Instructions</h3>
+            <p className="text-[10px] text-white/60 leading-relaxed">
+              1. 建立<b>红墙</b>迷宫阻挡年兽。<br/>
+              2. 怪物会攻击并摧毁挡路的墙。<br/>
+              3. <b>手动点击</b>年兽造成重创！<br/>
+              4. 保护村庄黄金防线！
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Start Modal */}
+      {/* Overlays */}
       <AnimatePresence>
         {!gameStarted && (
           <motion.div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-6 backdrop-blur-md">
-            <div className="max-w-md w-full bg-festive-dark-red p-10 rounded-3xl border-4 border-festive-gold text-center space-y-6">
-              <h1 className="text-5xl font-black text-festive-gold">年兽迷宫防御</h1>
-              <p className="text-white/80 leading-relaxed text-sm">
-                <b>规则:</b><br/>
-                1. 放置<b>红墙</b>来阻挡年兽或规划路径。<br/>
-                2. 布置鞭炮和明灯进行攻击。<br/>
-                3. <b>点击年兽</b>可以直接造成伤害！<br/>
-                不要让它们突破最左侧的黄金防线！
+            <div className="max-w-md w-full bg-festive-dark-red p-12 rounded-[3rem] border-4 border-festive-gold text-center space-y-8 shadow-[0_0_100px_rgba(215,0,0,0.5)]">
+              <h1 className="text-6xl font-black text-festive-gold drop-shadow-lg">守护除夕</h1>
+              <p className="text-white text-lg leading-relaxed font-medium">
+                年兽大军来袭！运用智慧建立迷宫，用爆竹与明灯击退它们。记住：点击年兽可以亲手驱邪！
               </p>
-              <button onClick={startGame} className="w-full py-4 bg-festive-gold text-black font-black rounded-full text-2xl shadow-2xl">
-                开始守卫
+              <button onClick={startGame} className="w-full py-5 bg-festive-gold text-black font-black rounded-full text-3xl shadow-2xl hover:scale-105 transition-transform">
+                守卫村庄
               </button>
             </div>
+          </motion.div>
+        )}
+
+        {gameOver && (
+          <motion.div className="fixed inset-0 z-50 bg-[#8B0000]/95 flex flex-col items-center justify-center p-6 text-center">
+            <div className="text-9xl mb-4">🏮</div>
+            <h2 className="text-7xl font-black text-white mb-2">村庄失守</h2>
+            <div className="text-4xl text-festive-gold font-bold mb-12">得分: {score} | 波次: {wave-1}</div>
+            <button onClick={startGame} className="px-16 py-5 bg-white text-red-600 font-black rounded-full text-3xl hover:bg-festive-gold hover:text-black transition-all shadow-2xl">
+              再战一次
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
