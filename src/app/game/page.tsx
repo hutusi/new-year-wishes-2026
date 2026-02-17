@@ -244,12 +244,28 @@ export default function NianDefenseV3() {
 
       <div className="flex-1 flex flex-col md:flex-row">
         {/* Stage */}
-        <div className="flex-1 relative bg-[#1a0505] overflow-hidden">
-          <div className="absolute inset-0 grid grid-cols-15 grid-rows-10 opacity-40">
+        <div className="flex-1 relative bg-[#1a0505] overflow-hidden shadow-inner">
+          <div className="absolute inset-0 opacity-20 pointer-events-none" 
+               style={{ 
+                 backgroundImage: `radial-gradient(circle at 2px 2px, #FFD700 1px, transparent 0)`,
+                 backgroundSize: '40px 40px' 
+               }} />
+          
+          <div className="absolute inset-0 grid grid-cols-15 grid-rows-10">
             {MAZE_LAYOUT.map((row, y) => row.map((cell, x) => (
               <div key={`${x}-${y}`} onClick={() => handleCellClick(x, y)}
-                className={`border border-white/5 transition-all ${cell === 1 ? 'bg-amber-900/20' : 'bg-[#2a0505] hover:bg-festive-gold/10 cursor-crosshair'}`}
-              />
+                className={`border border-white/5 transition-all relative
+                  ${cell === 1 
+                    ? 'bg-gradient-to-br from-yellow-900/20 to-orange-950/30' 
+                    : 'bg-[#2a0505] hover:bg-festive-gold/10 cursor-crosshair'}`}
+              >
+                {cell === 1 && (
+                  <div className="absolute inset-0 opacity-10" style={{ 
+                    backgroundImage: 'repeating-linear-gradient(45deg, #000 0, #000 1px, transparent 0, transparent 50%)',
+                    backgroundSize: '10px 10px'
+                  }} />
+                )}
+              </div>
             )))}
           </div>
 
