@@ -2,8 +2,9 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Gift, Heart, Star, Send, Download, Image as ImageIcon, Loader2 } from "lucide-react";
+import { Sparkles, Gift, Heart, Star, Send, Download, Image as ImageIcon, Loader2, Shield } from "lucide-react";
 import confetti from "canvas-confetti";
+import Link from "next/link";
 
 const WISHES = [
   { zh: "龙马精神", en: "Spirit of the Dragon and Horse", desc: "祝您身体健康，精力充沛！" },
@@ -302,6 +303,9 @@ export default function Home() {
                   <span className="text-sm text-festive-gold/70 mt-2 block tracking-widest uppercase">Open Red Envelope</span>
                 </div>
               </button>
+              <Link href="/game" className="mt-8 flex items-center gap-2 text-festive-gold/80 hover:text-white transition-colors font-bold group">
+                <Shield size={20} className="group-hover:scale-110 transition-transform" /> 驱赶年兽游戏 / Play Game
+              </Link>
             </motion.div>
           ) : (
             <AnimatePresence>
